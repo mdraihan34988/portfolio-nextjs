@@ -6,5 +6,5 @@ node_modules
 .env
 .sanity
 tsconfig.tsbuildinfo
-cv.tex
-resume.tex
+# cv.tex
+# resume.tex

@@ -1,0 +1,108 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Twenty Seconds Resume/CV
+% LaTeX Template
+% Version 1.1 (8/1/17)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Carmine Spagnuolo (cspagnuolo@unisa.it) with major modifications by
+% Vel (vel@LaTeXTemplates.com)
+%
+% License:
+% The MIT License (see included LICENSE file)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[letterpaper]{twentysecondcv} % a4paper for A4
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\patchcmd{\makeprofile}{(*)[The skill scale is from 0
+  (Fundamental Awareness) to 6 (Expert).]}{}{}{}
+
+%----------------------------------------------------------------------------------------
+%	 PERSONAL INFORMATION
+%----------------------------------------------------------------------------------------
+
+\profilepic{ProfileImage.jpg} % Profile picture
+
+\cvname{\huge MD. Raihanul Islam} % Your name
+\cvjobtitle{AI-Augmented Software Developer | Test Engineer | DevOps}
+
+\cvdate{27 Jan 1998}
+\cvaddress{Narayanganj, Dhaka, Bangladesh}
+\cvgithub{{\href{https://github.com/mdraihan34988}{mdraihan34988}}}
+\cvnumberphone{+880 1780034452}
+\cvsite{{\href{https://mdraihan.netlify.app/}{mdraihan.netlify.app}}}
+\cvmail{mdraihanulislam716@gmail.com}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	 ABOUT ME
+%----------------------------------------------------------------------------------------
+
+\aboutme{\textbf{AI-augmented Software Developer:} Claude Code, Codex, Cursor, Goose, Minimax, and OpenCode for architecture, planning, refactoring, documentation, and faster delivery across React, Next.js, Laravel, Spring Boot, Firebase, Swift, Kotlin, and React Native. \textbf{AI-augmented Test Engineer:} Playwright, Maestro, k6, PHPUnit / Laravel feature tests, Node test suites, and Swagger/OpenAPI-backed API verification. \textbf{AI-augmented DevOps Engineer:} K8sGPT, Codex, Claude, Terraform, Kubernetes, FluxCD/GitOps, Cloudflare, Vault / External Secrets, Velero, Prometheus, Grafana, Loki, Trivy, and Kyverno for migration, observability, security, and operations.}
+
+%----------------------------------------------------------------------------------------
+%	 SKILLS
+%----------------------------------------------------------------------------------------
+
+\skills{{React.js, Next.js, TypeScript /5.5},{Laravel, Node.js, Spring Boot /5},{Swift, Kotlin, React Native /4.5},{Playwright, Maestro, k6 /4.5},{Docker, Kubernetes, Terraform /4.5},{FluxCD, Cloudflare, Prometheus /4},{MySQL, MSSQL, Firebase /5},{AI: Claude, Codex, K8sGPT /4.5}}
+
+\makeprofile % Print the sidebar
+
+%----------------------------------------------------------------------------------------
+%	 EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+\section{Work Experience}
+
+\begin{twentyshort}
+	\twentyitemshort{2024--Now}{Lead Software Engineer -- {\href{https://linereflection.com/}{Line Reflection LTD}} \quad \textit{AI-augmented software development, testing, DevOps, solution architecture}}
+	\twentyitemshort{2024--Now}{Senior Software Engineer Remote -- {\href{https://nomadiccare.com.au/}{Nomadiccare}} \quad \textit{React.js, Swift, Kotlin, Firebase, Claude Code, Playwright, Maestro}}
+	\twentyitemshort{2022--2024}{Software Engineer -- {\href{https://linereflection.com/}{Line Reflection LTD}} \quad \textit{Node.js, Laravel, Spring Boot, React.js, Next.js, Docker}}
+	\twentyitemshort{2021--2022}{Associate Software Engineer -- {\href{https://linereflection.com/}{Line Reflection LTD}}}
+	\twentyitemshort{2020--2021}{Teaching Assistant -- {\href{https://www.aiub.edu/}{AIUB}}}
+\end{twentyshort}
+
+%----------------------------------------------------------------------------------------
+%	 SELECTED PROJECTS
+%----------------------------------------------------------------------------------------
+
+\section{Selected Projects}
+
+\begin{twenty}
+	\twentyitem{2025}{CodersTrust JobReady / JR-Ops}{}{\textbf{AI DevOps + load testing:} AWS EKS to Vultr VKE migration, 93.5\% cost reduction, k6 learner load-test packages, Terraform, FluxCD, Cloudflare, Prometheus/Grafana, K8sGPT. \textbf{Links:} \href{https://www.jobready.global/}{jobready.global}, \href{https://learn.jobready.global/}{learn.jobready.global}}
+
+	\twentyitem{2024}{Nomadiccare Healthcare SaaS}{}{\textbf{AI software + test automation:} React web portal, Swift iOS, Kotlin Android, Firebase Functions, Stripe, Twilio, HealthEngine, Playwright web E2E, Maestro mobile E2E. \textbf{Link:} \href{https://nomadiccare.com.au/}{nomadiccare.com.au}}
+
+	\twentyitem{2026}{NBR Operator Attendance}{}{\textbf{Mobile + backend + testing:} Expo / React Native operator app, Laravel 13 backend, MySQL, Swagger APIs, Docker, RBAC admin, offline sync, PHPUnit and Node tests. \textbf{Links:} \href{https://fieldmonitor.ferixinfotech.com/}{Admin}, \href{https://fieldmonitor.ferixinfotech.com/operator}{Operator}}
+
+	\twentyitem{2026}{Great American Rickshaw Hunt}{}{\textbf{Bilingual QR PWA:} US Embassy Dhaka treasure hunt with 54 state-themed rickshaws, leaderboard, rewards, admin analytics, RBAC, React 18, TypeScript, Tailwind, PostgreSQL RLS, Playwright. \textbf{Link:} \href{https://freedom250treasurehunt.com/}{freedom250treasurehunt.com}}
+
+	\twentyitem{2023}{epharma Healthcare Commerce}{}{\textbf{Laravel + React commerce:} pharmacy ordering, customer workflows, Pathao courier, UCB/Nagad/Bkash payments, Meilisearch, PDF/export tooling, PHPUnit coverage. \textbf{Link:} \href{https://www.epharma.com.bd/}{epharma.com.bd}}
+\end{twenty}
+
+%----------------------------------------------------------------------------------------
+%	 EDUCATION AND AWARDS
+%----------------------------------------------------------------------------------------
+
+\section{Education \& Awards}
+
+\begin{twentyshort}
+	\twentyitemshort{2017--2021}{BSc. Computer Science \& Engineering -- \href{https://www.aiub.edu/}{AIUB}; CGPA: 3.99 / 4.00}
+	\twentyitemshort{2014--2016}{Higher Secondary Certificate -- \href{https://cambrian.edu.bd/metropolitan/}{Metropolitan College}; GPA: 5.00}
+	\twentyitemshort{2021}{Summa Cum Laude; Dean's List Honors; AIUB Academic Scholarship (70\% tuition waiver)}
+\end{twentyshort}
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
