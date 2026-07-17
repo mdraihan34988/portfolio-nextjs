@@ -68,6 +68,7 @@ export default function SkillSection({ skills, title = "My Top Skills" }) {
       case "react.js":
       case "reactjs":
       case "react":
+      case "react native":
         Icon = <FaReact className="w-8 h-8"/>;
         break;
       case "tailwind css":
@@ -203,6 +204,9 @@ export default function SkillSection({ skills, title = "My Top Skills" }) {
         break;
       case "k8sgpt":
         Icon = <SiKubernetes className="w-8 h-8 text-[#326CE5]"/>;
+        break;
+      case "k6":
+        Icon = <span className="flex h-8 w-8 items-center justify-center rounded bg-gray-900 text-xs font-bold text-white dark:bg-gray-200 dark:text-gray-900">k6</span>;
         break;
       case "goose":
         Icon = (

@@ -6,7 +6,7 @@ import Container from '../components/Container';
 import BlogPostCard from '../components/BlogPostCard';
 import Subscribe from '../components/Subscribe';
 import VideoCard from '../components/VideoCard';
-import { FiDownload } from "react-icons/fi";
+import { FiCheckCircle, FiCloud, FiCode, FiDownload } from "react-icons/fi";
 import SkillSection from 'components/SkillSection';
 import moment from 'moment';
 
@@ -130,6 +130,21 @@ export default function Home() {
       pinned: true,
     },
     {
+      name: "Swift",
+      level: 75,
+      pinned: true,
+    },
+    {
+      name: "Kotlin",
+      level: 75,
+      pinned: true,
+    },
+    {
+      name: "React Native",
+      level: 75,
+      pinned: true,
+    },
+    {
       name: "AWS",
       level: 75,
       pinned: true,
@@ -202,16 +217,36 @@ export default function Home() {
     { name: "Minimax", pinned: true },
     { name: "OpenCode", pinned: true },
     { name: "K8sGPT", pinned: true },
+    { name: "k6", pinned: true },
     { name: "Goose", pinned: true },
     { name: "Playwright", pinned: true },
     { name: "Maestro", pinned: true },
     { name: "Cursor", pinned: true },
   ]
+
+  const profileSignals = [
+    {
+      title: "AI-Augmented Software Developer",
+      icon: <FiCode className="h-5 w-5" />,
+      body: "Build production web, mobile, backend, and Firebase systems using React, Next.js, Laravel, Spring Boot, Swift, Kotlin, React Native, and AI-assisted implementation workflows."
+    },
+    {
+      title: "AI-Augmented Test Engineer",
+      icon: <FiCheckCircle className="h-5 w-5" />,
+      body: "Design automated coverage with Playwright, Maestro, k6, PHPUnit, Node test suites, Swagger/OpenAPI checks, and production-safe verification gates."
+    },
+    {
+      title: "AI-Augmented DevOps",
+      icon: <FiCloud className="h-5 w-5" />,
+      body: "Operate Kubernetes and cloud delivery with Terraform, FluxCD/GitOps, Cloudflare, Vault, Velero, Prometheus, Grafana, Loki, Trivy, Kyverno, Codex, Claude, and K8sGPT."
+    }
+  ];
+
   return (
     <Suspense fallback={null}>
       <Container
-        title="Md. Raihanul Islam – Lead Software Engineer | React, Next.js, Node.js"
-        description="Portfolio of Md. Raihanul Islam, Lead Software Engineer at Line Reflection LTD and Senior Software Engineer at Nomadiccare Remote. Full-stack developer specializing in React, Next.js, Node.js, Laravel, Spring Boot, SaaS, healthcare, eCommerce, CRM, LMS, and payment platforms."
+        title="Md. Raihanul Islam – AI-Augmented Software Developer, Test Engineer & DevOps"
+        description="Portfolio of Md. Raihanul Islam, AI-augmented Software Developer, Test Engineer, and DevOps Engineer. Recent work includes Nomadiccare, JobReady/JR-Ops, NBR, Great American Rickshaw Hunt, and epharma across React, Laravel, Firebase, mobile apps, test automation, Kubernetes, and cloud operations."
       >
         <div className="flex flex-col justify-center items-start max-w-2xl border-gray-200 dark:border-gray-700 mx-auto pb-16 pt-4">
           <div className="flex w-[100%] sm:w-[100%] m-4 relative justify-center">
@@ -248,6 +283,9 @@ export default function Home() {
                   </Link>
                   {' '}Remote
                 </span>
+                <span className="mt-2 block font-semibold text-gray-900 dark:text-white">
+                  AI-Augmented Software Developer | AI-Augmented Test Engineer | AI-Augmented DevOps Engineer
+                </span>
               </h2>
               <div className="mb-5 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
                 {currentCompanies.map((company) => (
@@ -270,8 +308,24 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
+              <div className="mb-5 grid w-full gap-3 text-left md:grid-cols-3">
+                {profileSignals.map((signal) => (
+                  <div
+                    key={signal.title}
+                    className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+                  >
+                    <div className="mb-2 flex items-center gap-2 font-semibold text-gray-900 dark:text-white">
+                      {signal.icon}
+                      <span>{signal.title}</span>
+                    </div>
+                    <p className="text-sm leading-6 text-gray-600 dark:text-gray-300">
+                      {signal.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
               <p className="text-gray-600 dark:text-gray-400 mb-4 text-justify	">
-              I am a full-stack software engineer with {moment().diff(moment("2019-06-01"), 'years')} years of hands-on experience building production-grade web, SaaS, healthcare, eCommerce, CRM, LMS, and payment-driven applications. My core stack includes React, Next.js, Node.js, Laravel, Spring Boot, MySQL, MSSQL, Firebase, Docker, and cloud deployment workflows. As Lead Software Engineer at Line Reflection LTD and Senior Software Engineer at Nomadiccare Remote, I focus on clean architecture, reliable APIs, responsive interfaces, database design, third-party integrations, and maintainable delivery for real business products. I actively apply AI-augmented development and DevOps practices — using Claude, Codex, Minimax, and OpenCode to accelerate feature delivery and infrastructure operations.              </p>
+              I am a full-stack engineer with {moment().diff(moment("2019-06-01"), 'years')} years of hands-on experience shipping production web, mobile, SaaS, healthcare, eCommerce, workforce, CRM, LMS, and payment-driven systems. My recent work includes the Nomadiccare healthcare web/iOS/Android suite, CodersTrust JobReady Kubernetes migration and JR-Ops k6 load testing, NBR operator attendance mobile/admin platform, Great American Rickshaw Hunt bilingual QR PWA, and epharma healthcare commerce. I use AI tools deliberately across architecture, coding, test automation, DevOps analysis, documentation, and verification so delivery is faster, but still grounded in maintainable engineering.              </p>
               <div className="flex gap-6 flex-col md:flex-row">
               <Link href={`/Raihanul_Islam_Resume.pdf`} >
               <a
@@ -280,7 +334,7 @@ export default function Home() {
                   'transform hover:scale-[1.01] transition-all rounded-xl text-gray-900 dark:text-gray-100 bg-gradient-to-r p-1 from-[#D8B4FE] to-[#818CF8]'
               >
                 <div className="flex bg-white dark:bg-gray-900 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg p-2 justify-center items-center">
-                <FiDownload /> <p className="px-1">Download Resume</p>
+                <FiDownload /> <p className="px-1">Download PDF Resume</p>
                   {/* <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
@@ -298,6 +352,17 @@ export default function Home() {
                 </div>
               </a>
             </Link>
+            {/* <Link href={`/Raihanul_Islam_AI_Augmented_Resume.docx`} >
+              <a
+                target="_blank"
+                className=
+                  'transform hover:scale-[1.01] transition-all rounded-xl text-gray-900 dark:text-gray-100 bg-gradient-to-r p-1 from-[#FDE68A] via-[#FCA5A5] to-[#FECACA]'
+              >
+                <div className="flex bg-white dark:bg-gray-900 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg p-2 justify-center items-center">
+                  <FiDownload /> <p className="px-1">Download DOCX Resume</p>
+                </div>
+              </a>
+            </Link> */}
             <Link href={`/contact`}>
               <a
                 className=

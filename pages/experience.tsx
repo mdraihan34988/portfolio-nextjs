@@ -6,8 +6,8 @@ import Container from 'components/Container';
 export default function Experience() {
   return (
     <Container
-        title="Experience – Md. Raihanul Islam | Lead Software Engineer"
-        description="Professional experience of Md. Raihanul Islam, Lead Software Engineer at Line Reflection LTD and Senior Software Engineer at Nomadiccare Remote, specializing in full-stack web applications, healthcare platforms, SaaS, eCommerce, CRM, LMS, and scalable backend systems."
+        title="Experience – Md. Raihanul Islam | AI-Augmented Software, Testing & DevOps"
+        description="Professional experience of Md. Raihanul Islam, AI-augmented Software Developer, Test Engineer, and DevOps Engineer specializing in full-stack web applications, mobile apps, healthcare platforms, SaaS, eCommerce, CRM, LMS, automated testing, and cloud-native systems."
     >
         <div className="flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full pt-4">
             <div className="section-title flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full">
@@ -38,13 +38,15 @@ export default function Experience() {
                 </div>
                     <h2 className="font-bold mt-5 text-lg"><Link href="https://linereflection.com/"><a target="_blank" rel="noopener noreferrer" className="portfolio-link">Lead Software Engineer (Line Reflection LTD)</a></Link></h2>
                         <div className="mt-2 leading-7 text-gray-700 dark:text-gray-200">
-                            I currently work as Lead Software Engineer at Line Reflection LTD, building and maintaining production applications across healthcare, SaaS, CRM, eCommerce, LMS, finance, and payment-focused systems. My responsibilities include solution architecture, frontend implementation, backend API development, database design, code review, technical planning, deployment support, and delivery coordination. I lead AI-augmented DevOps for the CodersTrust JobReady platform — a large-scale Kubernetes migration from AWS EKS to Vultr VKE — using Claude, Codex, and K8sGPT to drive infrastructure decisions, load testing, and performance optimization.
+                            I currently work as Lead Software Engineer at Line Reflection LTD, building and maintaining production applications across healthcare, SaaS, CRM, eCommerce, LMS, workforce, finance, and payment-focused systems. My responsibilities include solution architecture, frontend implementation, backend API development, database design, code review, technical planning, deployment support, automated testing strategy, and delivery coordination. I lead AI-augmented DevOps for the CodersTrust JobReady/JRV platform — a Kubernetes migration from AWS EKS to Vultr VKE — using Claude, Codex, and K8sGPT to drive infrastructure decisions, load testing, observability, security checks, and performance optimization.
                             <ul className="mt-2 px-6 list-disc">
                                     <li>Backend: <span className="font-bold"> Node.js, Laravel, Spring Boot </span></li>
                                     <li>Frontend:<span className="font-bold"> React.js, Next.js </span></li>
-                                    <li>Database:<span className="font-bold"> MySQL, MSSQL, PostgreSQL </span></li>
-                                    <li>Delivery:<span className="font-bold"> Docker, AWS, Google Cloud Run, CI/CD, ArgoCD, Kubernetes </span></li>
-                                    <li>AI DevOps:<span className="font-bold"> Claude, Codex, K8sGPT, AI-augmented infrastructure operations </span></li>
+                                    <li>Mobile:<span className="font-bold"> React Native / Expo, Swift, Kotlin </span></li>
+                                    <li>Database:<span className="font-bold"> MySQL, MSSQL, PostgreSQL, Firebase / Firestore </span></li>
+                                    <li>Testing:<span className="font-bold"> Playwright, Maestro, k6, PHPUnit, Node test runner, Swagger/OpenAPI </span></li>
+                                    <li>Delivery:<span className="font-bold"> Docker, AWS, Google Cloud Run, Firebase deploys, CI/CD, FluxCD/GitOps, Kubernetes, Terraform </span></li>
+                                    <li>AI DevOps:<span className="font-bold"> Claude, Codex, K8sGPT, Prometheus, Grafana, Loki, Vault, Velero, Trivy, Kyverno </span></li>
                             </ul>
                         </div>
                     </div>
@@ -75,13 +77,13 @@ export default function Experience() {
                 </div>
                     <h2 className="font-bold mt-5 text-lg"><Link href="https://nomadiccare.com.au/"><a target="_blank" rel="noopener noreferrer" className="portfolio-link">Senior Software Engineer - Remote (Nomadiccare)</a></Link></h2>
                         <div className="mt-2 leading-7 text-gray-700 dark:text-gray-200">
-                            I work remotely as a Senior Software Engineer on Nomadiccare — a connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia. I contribute across the full cross-platform suite using AI-augmented development workflows with Claude Code and Maestro for automated mobile E2E testing.
+                            I work remotely as a Senior Software Engineer on Nomadiccare — a connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia. I contribute across the full cross-platform suite using AI-augmented development workflows with Claude Code, Playwright for web E2E testing, Maestro for mobile E2E testing, and Firebase/GitHub Actions deployment workflows.
                             <ul className="mt-2 px-6 list-disc">
                                     <li>Web Portal:<span className="font-bold"> React.js </span> — care plan management, patient health task tracking, provider directory, HealthEngine appointment booking, telehealth video &amp; chat, health notes, document workflows, Google Drive integration, progress &amp; badges, Stripe subscription billing, SMS/OTP notifications, fall prevention, admin management</li>
                                     <li>iOS:<span className="font-bold"> Swift </span> — patient app for health monitoring tasks (blood pressure, blood glucose, BMI, sleep, steps, weight, calories, pain level), gamified progress &amp; badges, telehealth chat via Firebase RTDB, care buddy, referrals, onboarding</li>
-                                    <li>Android:<span className="font-bold"> Kotlin (v1.2.0) </span> — full feature mirror of iOS, production &amp; staging environments, APK/AAB release pipeline</li>
+                                    <li>Android:<span className="font-bold"> Kotlin (v1.2.x) </span> — full feature mirror of iOS, production &amp; staging environments, APK/AAB release pipeline</li>
                                     <li>Backend:<span className="font-bold"> Firebase Cloud Functions (Node.js, australia-southeast1) </span> — 14 API domains covering auth, health task completion, Stripe billing, SMS/OTP, video/telehealth, webhooks, Firestore scheduled triggers</li>
-                                    <li>AI Tools:<span className="font-bold"> Claude Code </span> (AI-augmented development), <span className="font-bold">Playwright</span> (web E2E test automation), <span className="font-bold">Maestro</span> (mobile E2E test automation)</li>
+                                    <li>AI &amp; Automation:<span className="font-bold"> Claude Code </span> (AI-augmented development), <span className="font-bold">Playwright</span> (web E2E test automation), <span className="font-bold">Maestro</span> (mobile E2E test automation), <span className="font-bold">GitHub Actions/Firebase</span> deployment workflows</li>
                             </ul>
                         </div>
                     </div>

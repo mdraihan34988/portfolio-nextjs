@@ -14,21 +14,10 @@ export default function Project() {
       name: "Nomadiccare",
       coverURL: "/assets/ncare.png",
       description:
-        "A connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia. Delivered as a cross-platform suite: React.js care team portal (care plan management, patient health task tracking, provider directory, HealthEngine appointment booking, telehealth video & chat, health notes, document workflows, Google Drive integration, progress & badges, Stripe subscription billing, SMS/OTP notifications, fall prevention, admin management); native iOS app (Swift) and Android app (Kotlin v1.2.0) for patients (health monitoring tasks — blood pressure, blood glucose, BMI, sleep, steps, weight, calories, pain level — progress tracking, gamified badges, telehealth chat via Firebase RTDB, care buddy, referrals, onboarding); Firebase Cloud Functions backend (Node.js, australia-southeast1) with 14 API domains covering auth, health task completion, Stripe billing, SMS/OTP, fall prevention, video/telehealth, webhooks, and Firestore scheduled triggers. Applied AI-augmented development with Claude Code and Maestro for automated mobile E2E testing.",
+        "A connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia. Delivered as a cross-platform suite: React.js care team portal (care plan management, patient health task tracking, provider directory, HealthEngine appointment booking, telehealth video & chat, health notes, document workflows, Google Drive integration, progress & badges, Stripe subscription billing, SMS/OTP notifications, fall prevention, admin management); native iOS app (Swift) and Android app (Kotlin v1.2.x) for patients (health monitoring tasks, progress tracking, gamified badges, telehealth chat via Firebase RTDB, care buddy, referrals, onboarding); Firebase Cloud Functions backend (Node.js, australia-southeast1) with 14 API domains covering auth, health task completion, Stripe billing, SMS/OTP, fall prevention, video/telehealth, webhooks, and Firestore scheduled triggers. Applied AI-augmented development with Claude Code, Playwright web E2E, Maestro mobile E2E, and GitHub Actions/Firebase deployment workflows.",
       githubURL: "",
       previewURL: "https://nomadiccare.com.au/",
-      tools: ["remote","reactjs","swift","kotlin","firebase","firestore","nodejs","stripe","healthengine","claude code","maestro"],
-      pinned: false,
-    },
-    {
-      id: 5,
-      name: "Pharmacy & Healthcare Platform",
-      coverURL: "/assets/epharma.png",
-      description:
-        "Online pharmacy and healthcare ordering platform with product catalog, medicine ordering workflows, customer management, and Laravel/MySQL backend development.",
-      githubURL: "",
-      previewURL: "https://www.epharma.com.bd/",
-      tools: ["laravel","mysql"],
+      tools: ["remote","reactjs","swift","kotlin","firebase","firestore","nodejs","stripe","healthengine","claude code","playwright","maestro"],
       pinned: false,
     },
     {
@@ -36,10 +25,54 @@ export default function Project() {
       name: "CodersTrust JobReady",
       coverURL: "/assets/jobready.png",
       description:
-        "AI-augmented DevOps for a workforce development SaaS platform serving 270,000+ learners in Bangladesh. Led the full migration from AWS EKS to Vultr Kubernetes (VKE), reducing cloud costs by 93.5% (~$37,260/year saved). Applied Claude, Codex, and K8sGPT for infrastructure analysis, load testing (250+ VU with k6), performance optimisation, and operational decisions across Moodle LMS, WordPress+WooCommerce, Mautic CRM, Flux GitOps, Terraform IaC, Cloudflare WAF, Prometheus, and Grafana observability.",
+        "AI-augmented DevOps and test engineering for a workforce development SaaS platform serving 270,000+ learners in Bangladesh. Led the full migration from AWS EKS to Vultr Kubernetes (VKE), reducing cloud costs by 93.5% (~$37,260/year saved). Applied Claude, Codex, and K8sGPT for infrastructure analysis, performance optimization, and operational decisions across Moodle LMS, WordPress+WooCommerce, Mautic CRM, Shlink, LimeSurvey, FluxCD/GitOps, Terraform IaC, Cloudflare Tunnel/WAF, Vault/External Secrets, Velero, Prometheus, Grafana, Loki, Trivy, and Kyverno.",
       githubURL: "",
       previewURL: "https://www.jobready.global/",
-      tools: ["kubernetes","argocd","terraform","docker","cloudflare","k6","prometheus","grafana","claude","codex","k8sgpt"],
+      tools: ["kubernetes","vultr vke","fluxcd","terraform","docker","cloudflare","prometheus","grafana","loki","vault","velero","trivy","kyverno","claude","codex","k8sgpt"],
+      pinned: false,
+    },
+    {
+      id: 31,
+      name: "JR-Ops Load Testing",
+      coverURL: "/assets/jr-ops-load-testing-cover.png",
+      description:
+        "AI-augmented performance and load-testing workstream for JobReady. Built k6 authenticated learner scripts, fail-closed run wrappers, fixture validation, strict headline telemetry gates, sampler evidence, and capacity/stress/cliff run packages for Moodle production investigations across Cloudflare, ingress, application, session, database, node, and k6 host layers.",
+      githubURL: "",
+      previewURL: "https://learn.jobready.global/",
+      tools: ["k6","load testing","performance","moodle","cloudflare","prometheus","grafana","bash","python","codex","claude"],
+      pinned: false,
+    },
+    {
+      id: 32,
+      name: "NBR Operator Attendance",
+      coverURL: "/assets/nbr-operator-attendance-cover.png",
+      description:
+        "Mobile attendance and monitoring platform with Expo/React Native operator app, Laravel 13 backend, MySQL database, Swagger/OpenAPI mobile API docs, Docker local stack, and server-rendered web admin. Admin portal: fieldmonitor.ferixinfotech.com; operator portal: fieldmonitor.ferixinfotech.com/operator. Features include RBAC, organization scoping, reports, device history, activity logs, mobile registration, reCAPTCHA v3, offline attendance queueing, reconnect sync, and work-area request logging. Testing covers PHPUnit unit/feature suites, Node test runner utilities, Swagger documentation, domain schema, mobile security, and admin workflows.",
+      githubURL: "",
+      previewURL: "https://fieldmonitor.ferixinfotech.com/operator",
+      tools: ["react native","expo","laravel","php 8.3","mysql","swagger","docker","vite","tailwind","phpunit","node test"],
+      pinned: false,
+    },
+    {
+      id: 33,
+      name: "Great American Rickshaw Hunt",
+      coverURL: "/assets/great-american-rickshaw-hunt-cover.png",
+      description:
+        "Bilingual English/Bangla QR scavenger hunt PWA built for US Embassy Dhaka. Participants scan 54 American-state-themed rickshaws, unlock state info, climb a leaderboard, earn coupon rewards, and qualify for tiered prizes. Built with admin analytics, RBAC, moderated community/chat, award logic, reward ledgers, PWA install support, optional GPS scans, and Playwright E2E coverage for auth, admin, coupon/award logic, prizes, roles, audit log, and access control.",
+      githubURL: "",
+      previewURL: "https://freedom250treasurehunt.com/",
+      tools: ["react","typescript","vite","tailwind","shadcn/ui","tanstack query","i18next","html5-qrcode","postgresql","rls","edge functions","playwright"],
+      pinned: false,
+    },
+    {
+      id: 5,
+      name: "Pharmacy & Healthcare Platform",
+      coverURL: "/assets/epharma.png",
+      description:
+        "Online pharmacy and healthcare ordering platform with product catalog, medicine ordering workflows, customer management, Laravel/React administration, courier/payment flows, PDF/export tooling, barcode support, Laravel Scout/Meilisearch, and PHPUnit coverage for orders, customer addresses, delivery safety, payment links, payment sync, trusted browser, account lock, and refund workflows.",
+      githubURL: "",
+      previewURL: "https://www.epharma.com.bd/",
+      tools: ["laravel","reactjs","mysql","bootstrap","meilisearch","pathao courier","ucb","nagad","bkash","phpunit"],
       pinned: false,
     },
     {
@@ -220,7 +253,7 @@ export default function Project() {
         "Video gallery application with structured video browsing, Redux state management, Tailwind UI, and JSON-server backed demo data.",
       githubURL: "https://github.com/mdraihan34988/video-gallery-redux",
       previewURL: "https://video-site-redux.netlify.app/",
-      tools: ["reactjs","redux",,"tailwind css","json server"],
+      tools: ["reactjs","redux","tailwind css","json server"],
       pinned: false,
     },
     {
@@ -242,7 +275,7 @@ export default function Project() {
         "Shopping cart application with product selection, cart state, quantity updates, price calculation, and Redux-powered frontend workflows.",
       githubURL: "https://github.com/mdraihan34988/shopping-cart-application",
       previewURL: "https://shoppingcart-reactredux.netlify.app/",
-      tools: ["reactjs","redux",,"tailwind css","json server"],
+      tools: ["reactjs","redux","tailwind css","json server"],
       pinned: false,
     },
     {
@@ -291,13 +324,13 @@ export default function Project() {
   ];
   return (
     <Container
-      title="Projects – Md. Raihanul Islam | Full Stack, SaaS, Healthcare, eCommerce"
-      description="Explore professional and personal projects by Md. Raihanul Islam, including healthcare platforms, SaaS applications, eCommerce systems, CRM tools, LMS products, admin dashboards, React apps, Next.js projects, Node.js APIs, Laravel systems, and Spring Boot applications."
+      title="Projects – Md. Raihanul Islam | AI-Augmented Software, Testing & DevOps"
+      description="Explore professional and personal projects by Md. Raihanul Islam, including Nomadiccare, JobReady/JR-Ops, NBR Operator Attendance, Great American Rickshaw Hunt, epharma, healthcare platforms, SaaS applications, automated testing, Kubernetes DevOps, eCommerce systems, CRM tools, LMS products, admin dashboards, React apps, Node.js APIs, Laravel systems, and Spring Boot applications."
     >
         <div className="flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full pt-4">
             <div className="section-title flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full">
                 <h3 className=" font-bold text-xl md:text-xl tracking-tight text-black dark:text-white">Professional Projects</h3>
-                <p className="max-w-3xl font-bold text-black dark:text-white py-2">I have worked on {projectsProfesional.length} professional projects across healthcare, SaaS, eCommerce, CRM, LMS, finance, trading, admin dashboards, payment workflows, and business operations.</p>
+                <p className="max-w-3xl font-bold text-black dark:text-white py-2">I have worked on {projectsProfesional.length} professional projects across healthcare, SaaS, eCommerce, CRM, LMS, finance, trading, workforce platforms, admin dashboards, mobile apps, payment workflows, AI-augmented test automation, and Kubernetes/DevOps operations.</p>
                 <AnimatedDiv
                     variants={FadeContainer}
                     className="grid w-full grid-cols-1 gap-6"
