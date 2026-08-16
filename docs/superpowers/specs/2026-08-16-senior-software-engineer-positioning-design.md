@@ -49,7 +49,9 @@ Reposition Md Raihanul Islam consistently as a **Senior Software Engineer** acro
 
 Prioritize these case studies:
 
-1. **NBR Operator Attendance** — Laravel 13, React Native/Expo, offline synchronization, organization scoping, RBAC, signed mobile requests, Swagger, and automated tests.
+1. **Field Monitor — NBR Operator Attendance** — a paired production system consisting of the Expo/React Native Android operator app and Laravel 13/MySQL monitoring backend. Emphasize the personally completed mobile and backend work: operator/device registration, GPS attendance, secure local session storage, HMAC-signed mobile requests, offline event queueing, reconnect synchronization, organization scoping, RBAC, reporting, Swagger/OpenAPI, PHPUnit, and Node tests. Publish both verified product links:
+   - Google Play: `https://play.google.com/store/apps/details?id=com.ferix.operatorattendance`
+   - Admin site: `https://fieldmonitor.ferixinfotech.com/`
 2. **epharma** — production Laravel healthcare commerce, payment/refund safety, delivery workflows, search, performance work, and regression testing.
 3. **Nomadiccare** — healthcare SaaS across React, Firebase Functions, iOS, Android, Stripe, telehealth, and automated testing.
 4. **CodersTrust JobReady / JR-Ops** — Kubernetes migration, GitOps, observability, disaster recovery, cost reduction, and qualified load-testing evidence.
@@ -69,6 +71,7 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 ### Known Website Implementation Surface
 
 - `components/Container.tsx`
+- `components/Projects.tsx` — extend project actions to support multiple labeled external links so Field Monitor can expose separate **Google Play** and **Admin Site** actions accessibly
 - `pages/index.tsx`
 - `pages/about.tsx`
 - `pages/experience.tsx`
@@ -89,6 +92,7 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 - Clearly label Nomadiccare as a concurrent remote engagement.
 - Consolidate excessive technology lists and prioritize evidence-backed skills.
 - Keep relevant education, awards, selected projects, and measurable outcomes.
+- Include **Field Monitor — NBR Operator Attendance** as a selected project with both the Google Play and admin-site links. State the Expo/React Native mobile contribution and Laravel backend/admin contribution explicitly rather than collapsing it into a backend-only entry.
 - Remove public reference contact details if present.
 
 ### `resume.tex`
@@ -100,6 +104,7 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 - Emphasize recent experience and the four selected projects.
 - Align dates, titles, metrics, contact information, and project wording with `cv.tex` and the website.
 - Prefer achievement-oriented bullets over technology-only descriptions.
+- Include a concise **Field Monitor — NBR Operator Attendance** achievement with labeled Google Play and Admin Site links, covering both the Expo/React Native application and Laravel backend/admin platform.
 
 ### Published Downloads
 
@@ -141,6 +146,8 @@ Implementation must maintain the following claim decisions:
 | Line Reflection progression and June 2024 Lead start | Current `cv.tex`/portfolio agree but are not independent proof | Follow-up required: obtain explicit user confirmation before changing or republishing dates; otherwise preserve the existing detailed CV dates and do not claim the inconsistency is independently resolved |
 | Nomadiccare title, dates, and relationship to Line Reflection | Current career documents state Senior Software Engineer — Remote, 2024–Present; local repositories support technical contribution but not the employment classification | Follow-up required: obtain explicit user confirmation before describing it as “concurrent engagement”; absent confirmation, publish only the existing title/date wording without inferring employment type |
 | NBR uses Laravel 13, signed/throttled mobile routes, organization scoping, offline sync, Swagger, and tests | `/Users/raihanul/Desktop/NBR/operator-attendance-monitoring/composer.json`, `routes/api.php`, `README.md`, application code, and tests; `/Users/raihanul/Desktop/NBR/operator-attendance-app` for the mobile app | Use as technical project evidence |
+| User personally completed both Field Monitor mobile and Laravel work | Explicit user confirmation in the 2026-08-16 request; implementation evidence in `/Users/raihanul/Desktop/NBR/operator-attendance-app` and `/Users/raihanul/Desktop/NBR/operator-attendance-monitoring` | State mobile and backend/admin contributions directly in portfolio, CV, and résumé |
+| Field Monitor public product links | User provided the Google Play and admin URLs; both returned HTTP 200 during design review | Publish labeled Google Play and Admin Site links exactly as provided |
 | epharma uses Laravel with payment, delivery, search, and regression-test work | `/Users/raihanul/Desktop/docker-multiple-php-develoment/www/php82/eph` manifests, code, documentation, tests, and personal commit history | Use as technical project evidence |
 | Nomadiccare spans React, Firebase Functions, iOS, Android, Stripe, and telehealth workflows | `/Users/raihanul/Desktop/nomadic-care/nomadiccare-web`, `nomadic-firebase-events`, `nomadiccare-ios`, and `nomadiccare-android` | Use at a summary level; exclude client-confidential implementation details |
 | JobReady migrated from AWS EKS to Vultr VKE | `/Users/raihanul/Desktop/jrv` architecture, Terraform/GitOps manifests, migration documents, and commit history | Use as project evidence while distinguishing personal ownership from team work |
@@ -186,10 +193,11 @@ Before completion:
    Require extractable name, **Senior Software Engineer** title, contact details, Experience, Skills/Core Expertise, Projects, and Education text in sensible reading order.
 9. Visually inspect every generated PDF page for clipping, overlap, broken glyphs, broken links, and awkward page breaks.
 10. Replace the linked public résumé, add the public CV, and verify that `/Raihanul_Islam_Resume.pdf` resolves from a production build/server to the newly generated file.
-11. Confirm stale three-role titles and private personal data are absent from all assets remaining under `public/`, including text extracted from PDFs and DOCX files.
-12. Enforce the AI wording rule with targeted searches: served website source contains no more than one `AI-assisted`/`AI-augmented` engineering-positioning mention in total, and each of `cv.tex` and `resume.tex` contains no more than one. Project names or necessary technology names that contain “AI” do not count unless they present AI as a professional identity.
-13. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
-14. Review the final diff against this design and report any remaining limitations honestly.
+11. Verify the Field Monitor project displays separately labeled Google Play and Admin Site links, that both use the exact approved URLs, open safely in a new tab, and remain usable at mobile and desktop widths.
+12. Confirm stale three-role titles and private personal data are absent from all assets remaining under `public/`, including text extracted from PDFs and DOCX files.
+13. Enforce the AI wording rule with targeted searches: served website source contains no more than one `AI-assisted`/`AI-augmented` engineering-positioning mention in total, and each of `cv.tex` and `resume.tex` contains no more than one. Project names or necessary technology names that contain “AI” do not count unless they present AI as a professional identity.
+14. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
+15. Review the final diff against this design and report any remaining limitations honestly.
 
 ## Out of Scope
 
