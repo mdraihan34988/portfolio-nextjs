@@ -2,113 +2,130 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Reposition the portfolio, résumé, and CV consistently as Senior Software Engineer while foregrounding evidence-backed Laravel/PHP and React/TypeScript work, publishing the complete Field Monitor mobile/backend project, and removing stale or private public content.
+**Goal:** Reposition the portfolio and both LaTeX source files consistently as Senior Software Engineer while foregrounding evidence-backed Laravel/PHP and React/TypeScript work and publishing the complete Field Monitor mobile/backend project.
 
-**Architecture:** Treat the shared metadata, website pages, project-card links, LaTeX sources, and downloadable PDFs as one profile system with a single identity contract. Add an automated repository verifier first, update each content surface in focused commits, generate self-contained ATS-readable PDFs, then pass build, link, privacy, text-extraction, and visual gates.
+**Architecture:** Treat shared metadata, website pages, project links, `cv.tex`, and `resume.tex` as one source-level identity contract. Establish automated static checks first, apply evidence-led content changes in focused commits, then verify the Next.js build and website visually. Per the user’s latest instruction, do not install LaTeX, compile PDFs, or modify public binary career assets.
 
-**Tech Stack:** Next.js 12, React 18, TypeScript/TSX, Node.js verification script, LaTeX (`article`), Tectonic/Docker, `pypdf`, Playwright or browser screenshots for visual QA.
+**Tech Stack:** Next.js 12, React 18, TypeScript/TSX, Node.js static verification, LaTeX source (`article`), Google Chrome headless screenshots.
 
 ---
 
 ## File Map
 
-- Create `scripts/verify-positioning.mjs` — deterministic identity, privacy, Field Monitor, and link contract checks.
-- Modify `package.json` — expose `verify:positioning`.
-- Modify `components/Container.tsx` — shared title, description, keywords, and Person JSON-LD.
-- Modify `components/Projects.tsx` — render multiple accessible labeled project links.
-- Modify `components/SkillSection.tsx` only if needed — ensure cards do not display percentage/progress ratings.
-- Modify `pages/index.tsx` — primary headline, capability cards, summary, skill emphasis, résumé/CV downloads, one website-level AI-assisted-workflow mention.
-- Modify `pages/about.tsx` — focused profile, corrected experience narrative, personal-data removal.
-- Modify `pages/experience.tsx` — employment progression, remote Nomadiccare wording, outcome-oriented bullets.
-- Modify `pages/service.tsx` — senior-engineering services without three-role branding.
-- Modify `pages/project.tsx` — project ordering/copy and Field Monitor Google Play/Admin actions.
-- Modify other `pages/**/*.tsx` only when the verifier finds stale profile metadata.
-- Rewrite `resume.tex` — self-contained, ATS-readable résumé of no more than two pages.
-- Modify `cv.tex` — detailed ATS-readable CV of no more than six pages.
-- Replace `public/Raihanul_Islam_Resume.pdf` — generated résumé download.
-- Create `public/Raihanul_Islam_CV.pdf` — generated detailed CV download.
-- Back up then remove four stale public career assets listed in the spec.
+- Create `scripts/verify-positioning.mjs` — served-source and LaTeX identity/privacy/project contract.
+- Modify `package.json` — add `verify:positioning`.
+- Modify `components/Container.tsx` — default metadata and Person JSON-LD.
+- Modify `components/Projects.tsx` — accessible multiple labeled project actions.
+- Modify `pages/index.tsx` — Senior Software Engineer headline, capabilities, summary, skills.
+- Modify `pages/about.tsx` — focused bio and removal of unnecessary personal attributes.
+- Modify `pages/experience.tsx` — align to existing detailed `cv.tex` dates and role progression.
+- Modify `pages/service.tsx` — senior-engineering outcomes instead of three competing identities.
+- Modify `pages/project.tsx` — Selected/Additional sections, project order, Field Monitor actions.
+- Modify any other served `pages/**/*.tsx`, `components/**/*.tsx`, or `lib/**/*.{ts,tsx}` found by the verifier.
+- Modify `cv.tex` — detailed Senior Software Engineer CV source.
+- Rewrite `resume.tex` — self-contained concise résumé source.
+- Do not modify files under `public/`.
 
-## Task 1: Establish the Positioning Contract
+## Locked Claim Decisions
+
+- Preserve the dates already recorded in `cv.tex`: Intern Jan–May 2021; Associate June 2021–June 2022; Software Engineer June 2022–June 2024; Lead June 2024–Present. Align the website and `resume.tex` to this existing record without claiming external verification.
+- Preserve `Senior Software Engineer — Remote, 2024–Present` for Nomadiccare. Do not infer contract type or relationship to Line Reflection.
+- Use `substantial cloud-cost reduction` for JobReady. Omit 93.5%, dollar savings, 270,000+ users, and unconditional capacity ceilings.
+- Any new metric, employment classification, security claim, or client-sensitive detail must be tied to the approved design claim ledger or omitted/softened.
+- Field Monitor contribution is explicitly user-confirmed and locally evidenced in `/Users/raihanul/Desktop/NBR/operator-attendance-app` and `/Users/raihanul/Desktop/NBR/operator-attendance-monitoring`.
+
+## Task 1: Establish the Source Contract
 
 **Files:**
 - Create: `scripts/verify-positioning.mjs`
 - Modify: `package.json`
 
-- [ ] **Step 1: Create a failing content-contract verifier**
+- [ ] **Step 1: Create a recursive served-source collector**
 
-Implement a Node script that reads served TSX source plus `cv.tex` and `resume.tex`, then fails with accumulated messages when:
+Collect `.tsx`, `.ts`, and `.js` files beneath `pages/`, `components/`, and `lib/`, excluding `node_modules`. Read those files plus `cv.tex` and `resume.tex`.
 
-- `components/Container.tsx` does not contain a scalar `jobTitle: 'Senior Software Engineer'`.
-- Served website source contains the stale three-role profile phrases.
-- `pages/about.tsx` contains Birthday, Age, Height, Weight, Blood Group, Religion, or Gender profile labels.
-- `resume.tex` or `cv.tex` lacks `Senior Software Engineer`.
-- Either LaTeX source lacks `Field Monitor`, `React Native`, `Laravel`, the exact Google Play URL, or the exact Admin Site URL.
-- Website source lacks the exact Field Monitor URLs.
-- `pages/experience.tsx` does not show `2024 - Present` for the Lead role and the earlier Line Reflection progression.
-- AI-assisted/AI-augmented positioning phrases exceed one occurrence across served website source or one in either LaTeX artifact.
+- [ ] **Step 2: Add complete website assertions**
 
-The verifier must print every failure and exit `1`; on success it prints `Positioning contract passed.`.
+Accumulate and print all failures, then exit `1` when any assertion fails. Require:
 
-- [ ] **Step 2: Add the package script**
+- Scalar `jobTitle: 'Senior Software Engineer'` in `components/Container.tsx`.
+- `Md. Raihanul Islam – Senior Software Engineer` default metadata title.
+- No three-role `Software Developer | Test Engineer | DevOps Engineer` identity or AI-augmented role variants anywhere in served source.
+- Laravel/PHP and React/TypeScript in summaries/evidence, never appended to the `Senior Software Engineer` title.
+- No public profile labels for Birthday, Age, Height, Weight, Blood Group, Religion, or Gender.
+- No full street-address string, `27 Jan 1998`, or private reference names/contact details in served source or LaTeX.
+- No homepage `level:` skill ratings or rendered percentage/progress scale.
+- Line Reflection detailed progression matching the locked claim decisions.
+- Nomadiccare exact remote title/date wording without `contract`, `freelance`, or `concurrent engagement` inference.
+- No `270,000`, `93.5`, `$37,260`, or unconditional `500 VU` claim in served source/LaTeX.
+- No more than one AI-assisted/AI-augmented engineering-positioning mention across the served website and no more than one per LaTeX file.
 
-Add:
+- [ ] **Step 3: Add complete Field Monitor assertions**
 
-```json
-"verify:positioning": "node scripts/verify-positioning.mjs"
-```
+Require website and both LaTeX files to contain:
 
-- [ ] **Step 3: Run the verifier and confirm the baseline fails**
+- `Field Monitor` and `NBR Operator Attendance`.
+- Expo/React Native mobile contribution.
+- Laravel backend/admin contribution.
+- Exact Google Play URL.
+- Exact Admin Site URL.
+
+Require `pages/project.tsx` to contain link labels `Google Play` and `Admin Site`. Require `components/Projects.tsx` to render each project link with its label, `target="_blank"`, and `rel="noopener noreferrer"`.
+
+- [ ] **Step 4: Add LaTeX structural checks**
+
+For each `.tex` file:
+
+- Require `\documentclass`, `\begin{document}`, matching `\end{document}`, and sections for Professional Summary, Experience, Projects/Selected Projects, Technical Skills/Core Expertise, and Education.
+- Strip comments and escaped characters, then verify brace balance never becomes negative and ends at zero.
+- Compare ordered `\begin{...}` and `\end{...}` environment stacks.
+- Require special characters in visible content to use LaTeX-safe forms where applicable (`\%`, `\&`, `\_`, `\#`).
+
+- [ ] **Step 5: Add the package script**
+
+Add `"verify:positioning": "node scripts/verify-positioning.mjs"` to `package.json`.
+
+- [ ] **Step 6: Prove the baseline fails**
 
 Run: `npm run verify:positioning`
 
-Expected: exit `1` with stale identity, privacy, and Field Monitor cross-artifact failures.
+Expected: exit `1`, listing stale identity, privacy, Field Monitor, rating, and LaTeX failures.
 
-- [ ] **Step 4: Commit the failing contract**
+- [ ] **Step 7: Commit only the contract files**
 
 ```bash
 git add scripts/verify-positioning.mjs package.json
 git commit -m "test: define senior engineer positioning contract"
 ```
 
-## Task 2: Align Shared Metadata and Homepage Identity
+## Task 2: Align Shared Metadata and Homepage
 
 **Files:**
 - Modify: `components/Container.tsx`
 - Modify: `pages/index.tsx`
-- Modify: `components/SkillSection.tsx` only if rating/progress UI is present
+- Modify: `components/SkillSection.tsx` only if it renders ratings
 
-- [ ] **Step 1: Update the shared profile contract**
+- [ ] **Step 1: Update shared metadata and JSON-LD**
 
-Set the default metadata title to `Md. Raihanul Islam – Senior Software Engineer`. Rewrite the description around 5+ years of full-stack product delivery. Put Laravel, PHP, React, and TypeScript in `description`, `keywords`, and `knowsAbout`, but not in the public title. Change JSON-LD `jobTitle` from an array to the scalar `Senior Software Engineer`. Preserve Line Reflection and Nomadiccare only under `worksFor`.
+Use `Md. Raihanul Islam – Senior Software Engineer` as the default title. Rewrite description/keywords around 5+ years of product engineering, Laravel/PHP, React/TypeScript, APIs, databases, testing, and production delivery. Change `jobTitle` from an array to `Senior Software Engineer`. Keep employer titles only in experience copy/`worksFor`.
 
-- [ ] **Step 2: Replace the homepage three-role identity**
+- [ ] **Step 2: Replace the homepage identity hierarchy**
 
-Use this hierarchy:
+Render the profile title `Senior Software Engineer`, followed by current employer context. Replace old role cards with:
 
-- Name: `Md. Raihanul Islam`
-- Profile title: `Senior Software Engineer`
-- Employment context: Lead Software Engineer at Line Reflection LTD; Senior Software Engineer — Remote at Nomadiccare.
-
-Replace the three old cards with:
-
-1. `Full-Stack Product Engineering` — Laravel/PHP, React/TypeScript, APIs, database design, payments, healthcare, SaaS.
-2. `Quality & Test Automation` — PHPUnit, Playwright, Maestro, Node tests, OpenAPI, k6.
-3. `Cloud & Production Delivery` — Docker, Kubernetes, Terraform, GitOps, CI/CD, observability.
+- Full-Stack Product Engineering
+- Quality & Test Automation
+- Cloud & Production Delivery
 
 - [ ] **Step 3: Rewrite the homepage summary**
 
-Lead with production ownership and the four selected case studies: Field Monitor, epharma, Nomadiccare, and JobReady. Permit one short website-wide sentence explaining that AI-assisted engineering is used with human review, tests, and production verification. Remove other AI-positioning mentions from served pages.
+Lead with Field Monitor, epharma, Nomadiccare, and JobReady. Include exactly one website-wide AI-assisted-workflow sentence emphasizing human review, tests, security checks, and production verification.
 
-- [ ] **Step 4: Remove subjective ratings**
+- [ ] **Step 4: Remove subjective skill ratings**
 
-Keep capability tags/cards but do not render skill percentages or progress scales. Reduce homepage skill data to evidence-backed groups, with Laravel, PHP, React, TypeScript, MySQL, testing, Docker, and Kubernetes most prominent.
+Delete `level` properties and any rating/progress presentation. Keep compact capability tags/cards with Laravel, PHP, React, TypeScript, MySQL, PHPUnit, Playwright, Docker, and Kubernetes prominent.
 
-- [ ] **Step 5: Add résumé and CV downloads**
-
-Keep `/Raihanul_Islam_Resume.pdf` and add a labeled `/Raihanul_Islam_CV.pdf` action. Both links open in a new tab with `rel="noopener noreferrer"`.
-
-- [ ] **Step 6: Run the partial checks**
+- [ ] **Step 5: Run partial checks**
 
 Run:
 
@@ -117,12 +134,13 @@ npm run lint
 npm run verify:positioning
 ```
 
-Expected: lint passes; positioning still fails only for pages/LaTeX not yet migrated.
+Expected: lint exits `0`; verifier still fails only for unmigrated pages and LaTeX.
 
-- [ ] **Step 7: Commit shared identity changes**
+- [ ] **Step 6: Commit exact files**
 
 ```bash
-git add components/Container.tsx components/SkillSection.tsx pages/index.tsx
+git add components/Container.tsx pages/index.tsx
+git add components/SkillSection.tsx # only when modified
 git commit -m "feat: focus portfolio on senior software engineering"
 ```
 
@@ -132,59 +150,48 @@ git commit -m "feat: focus portfolio on senior software engineering"
 - Modify: `pages/about.tsx`
 - Modify: `pages/experience.tsx`
 - Modify: `pages/service.tsx`
-- Modify: any additional page metadata found by targeted `rg`
+- Modify: exact additional served files reported by the verifier
 
 - [ ] **Step 1: Rewrite About**
 
-Set title/description to Senior Software Engineer. Replace the role catalogue with a concise professional profile emphasizing Laravel/PHP, React/TypeScript, architecture, APIs, databases, tests, and delivery. Remove birthday, age, height, weight, blood group, religion, and gender. Retain only professionally relevant contact/location/language facts.
+Use Senior Software Engineer title/metadata. Emphasize architecture, Laravel/PHP, React/TypeScript, APIs, databases, testing, and production delivery. Remove birthday, age, height, weight, blood group, religion, gender, and other non-professional profile fields.
 
-- [ ] **Step 2: Correct experience presentation**
+- [ ] **Step 2: Align Experience to `cv.tex`**
 
-Present Line Reflection progression consistently:
-
-- Intern: Jan–May 2021
-- Associate Software Engineer: June 2021–June 2022
-- Software Engineer: June 2022–June 2024
-- Lead Software Engineer: June 2024–Present
-
-Use `Senior Software Engineer — Remote (Nomadiccare), 2024–Present` without inferring a contract/employment classification. Replace tool catalogues with ownership, architecture, mentoring, testing, and delivery outcomes.
+Show Lead Software Engineer at Line Reflection as June 2024–Present and add the earlier Software Engineer, Associate, and Intern progression with the locked dates. Use `Senior Software Engineer — Remote (Nomadiccare), 2024–Present` without describing contract/employment type. Prefer ownership/outcomes over tool catalogues.
 
 - [ ] **Step 3: Rewrite Services**
 
-Use outcome-oriented services: Application Architecture & Full-Stack Delivery; API, Data & Integration Engineering; Test Automation & Release Quality; Cloud Delivery & Reliability. Remove separate AI Developer/Test Engineer/DevOps identities.
+Use four outcome-oriented services: Application Architecture & Full-Stack Delivery; API, Data & Integration Engineering; Test Automation & Release Quality; Cloud Delivery & Reliability. Remove three separate AI role identities.
 
-- [ ] **Step 4: Search remaining served metadata/copy**
+- [ ] **Step 4: Clear remaining served-copy failures**
 
-Run:
+Run `npm run verify:positioning`, edit only exact served files named by failures, and repeat until remaining failures are Projects/LaTeX only.
 
-```bash
-rg -n -i 'AI[- ]Augmented|Software Developer.*Test Engineer|Test Engineer.*DevOps Engineer' pages components lib
-```
+- [ ] **Step 5: Run lint**
 
-Expected: at most the one approved homepage AI-assisted-workflow sentence; no stale three-role identity.
+Run: `npm run lint`
 
-- [ ] **Step 5: Run lint and partial positioning verification**
+Expected: exit `0`.
 
-Run: `npm run lint && npm run verify:positioning`
-
-Expected: lint passes; remaining failures are limited to Projects and LaTeX.
-
-- [ ] **Step 6: Commit supporting-page changes**
+- [ ] **Step 6: Commit exact page files**
 
 ```bash
-git add pages/about.tsx pages/experience.tsx pages/service.tsx pages components lib
+git add pages/about.tsx pages/experience.tsx pages/service.tsx
 git commit -m "feat: align profile pages with senior engineer role"
 ```
 
-## Task 4: Publish Field Monitor and Reorder Project Evidence
+If another served file changed, stage it by its exact filename in a separate `git add` argument.
+
+## Task 4: Publish Selected and Additional Projects
 
 **Files:**
 - Modify: `components/Projects.tsx`
 - Modify: `pages/project.tsx`
 
-- [ ] **Step 1: Add multi-link project actions**
+- [ ] **Step 1: Add accessible multiple project actions**
 
-Support an optional array:
+Support:
 
 ```ts
 links: [
@@ -193,19 +200,28 @@ links: [
 ]
 ```
 
-Render labeled anchors with unique accessible names, `target="_blank"`, and `rel="noopener noreferrer"`. Preserve `previewURL` fallback behavior for existing projects.
+Render visible labels (not icon-only ambiguity), unique accessible names, `target="_blank"`, and `rel="noopener noreferrer"`. Preserve existing `previewURL` behavior for projects without `links`.
 
-- [ ] **Step 2: Make Field Monitor the first selected project**
+- [ ] **Step 2: Create explicit project sections**
 
-Use the project name `Field Monitor — NBR Operator Attendance`. Describe the paired Expo/React Native Android app and Laravel 13/MySQL backend/admin. Include operator/device registration, GPS attendance, secure local storage, HMAC request signing, offline queue/reconnect sync, organization scoping, RBAC, reports, Swagger, PHPUnit, and Node tests.
+Render separate `Selected Projects` and `Additional Projects` headings/collections. Selected order:
 
-- [ ] **Step 3: Reorder primary evidence**
+1. Field Monitor — NBR Operator Attendance
+2. epharma
+3. Nomadiccare
+4. CodersTrust JobReady / JR-Ops
 
-Order the main projects: Field Monitor, epharma, Nomadiccare, JobReady/JR-Ops. Keep other projects after them with shorter descriptions. Remove `270,000+` and unconditional capacity claims. Retain the cost-reduction percentage only if Task 5 verifies the source workbook; otherwise write `substantial cloud-cost reduction`.
+Move all other projects into Additional Projects with shorter descriptions.
 
-- [ ] **Step 4: Run website checks**
+- [ ] **Step 3: Complete Field Monitor evidence**
 
-Run:
+Describe the paired Expo/React Native Android app and Laravel 13/MySQL backend/admin. Include GPS attendance, device registration, secure local storage, HMAC request signing, offline queue/reconnect synchronization, organization scoping, RBAC, reporting, Swagger/OpenAPI, PHPUnit, and Node tests. Add exact labeled Google Play/Admin Site actions.
+
+- [ ] **Step 4: Apply conservative JobReady wording**
+
+Use `substantial cloud-cost reduction` and evidence-gated load/capacity testing. Do not publish percentage/dollar/user-count/capacity metrics.
+
+- [ ] **Step 5: Run website gates**
 
 ```bash
 npm run lint
@@ -213,157 +229,92 @@ npm run verify:positioning
 npm run build
 ```
 
-Expected: lint and build exit `0`; positioning failures, if any, are LaTeX-only.
+Expected: lint/build exit `0`; verifier failures are LaTeX-only. Record any build-time environment-variable names shown by the build without exposing values.
 
-- [ ] **Step 5: Commit project evidence changes**
+- [ ] **Step 6: Commit exact project files**
 
 ```bash
 git add components/Projects.tsx pages/project.tsx
 git commit -m "feat: publish field monitor mobile and admin work"
 ```
 
-## Task 5: Verify the JobReady Cost Claim
-
-**Files:**
-- Read: `/Users/raihanul/Desktop/jrv/documents/CT-Vultr-Cost-Report.xlsx`
-- Modify: website/LaTeX wording only if the verified result differs
-
-- [ ] **Step 1: Use the spreadsheet skill to inspect source values and formulas**
-
-Record AWS baseline, Vultr projected/actual cost, annualized savings, and percentage calculation without modifying the workbook.
-
-- [ ] **Step 2: Decide the wording**
-
-- If the workbook independently supports approximately 93.5% and $37,260/year, retain both with concise wording.
-- If it supports a different value, use the verified value consistently.
-- If the workbook is ambiguous, use `substantial cloud-cost reduction` and omit dollar/percentage metrics.
-
-- [ ] **Step 3: Record the decision in the implementation notes/commit message**
-
-No standalone source file is required unless wording changes. Do not expose confidential billing rows.
-
-## Task 6: Rewrite the Detailed CV
+## Task 5: Update Detailed `cv.tex`
 
 **Files:**
 - Modify: `cv.tex`
 
 - [ ] **Step 1: Rewrite header and summary**
 
-Use `Senior Software Engineer` as the sole title. Keep `Narayanganj, Dhaka, Bangladesh`; remove the street address. Lead the summary with 5+ years, Laravel/PHP, React/TypeScript, architecture, APIs, databases, testing, and production delivery.
+Use `Senior Software Engineer` as the sole title. Keep city/country, email, phone, portfolio, LinkedIn, and GitHub; remove street address and private references. Lead with 5+ years, Laravel/PHP, React/TypeScript, architecture, APIs, databases, testing, and production delivery.
 
-- [ ] **Step 2: Replace AI positioning with Core Expertise**
+- [ ] **Step 2: Replace AI role positioning with Core Expertise**
 
-Use concise categories: Full-Stack Engineering; APIs & Data; Quality Engineering; Cloud Delivery. Permit one AI-assisted-workflow sentence explaining review and verification.
+Use Full-Stack Engineering; APIs & Data; Quality Engineering; Cloud Delivery. Permit one AI-assisted-workflow sentence about review and verification.
 
-- [ ] **Step 3: Align experience**
+- [ ] **Step 3: Preserve and focus Experience**
 
-Use the approved Line Reflection progression and `Senior Software Engineer — Remote` Nomadiccare wording. Prioritize ownership and outcomes. Avoid long per-role tool lists.
+Keep the existing detailed Line Reflection dates and Nomadiccare remote title/date. Reduce framework catalogues; emphasize architecture, mentoring, integration, quality, and operational ownership.
 
-- [ ] **Step 4: Reorder projects and add Field Monitor links**
+- [ ] **Step 4: Rebuild project hierarchy**
 
-Put Field Monitor first and include labeled `Google Play` and `Admin Site` hyperlinks with exact URLs. Explicitly cover both React Native/Expo mobile and Laravel backend/admin contributions. Follow with epharma, Nomadiccare, and JobReady; move remaining projects into a compact Additional Projects section.
+Use Selected Projects with Field Monitor first, followed by epharma, Nomadiccare, and JobReady. Include exact Field Monitor link labels/targets and both mobile/backend contributions. Compress all other work into Additional Projects. Use conservative JobReady wording.
 
-- [ ] **Step 5: Remove private/low-value content**
+- [ ] **Step 5: Remove private/low-value sections**
 
-Remove reference phone/email details, the References section, repeated AI tooling section, and unverified `270,000+` claim. Keep education, selected awards, languages, and focused skills.
+Remove References and contact details for third parties, repeated AI Tool listings, unverified metrics, and redundant course lists where they dilute senior positioning. Keep education, strongest awards, languages, and focused skills.
 
-- [ ] **Step 6: Run the positioning verifier**
+- [ ] **Step 6: Run static verification**
 
 Run: `npm run verify:positioning`
 
-Expected: only `resume.tex` failures remain.
+Expected: only `resume.tex` failures remain; no compilation claim.
 
-- [ ] **Step 7: Commit CV source**
+- [ ] **Step 7: Commit source only**
 
 ```bash
 git add cv.tex
 git commit -m "docs: focus detailed cv on senior engineering"
 ```
 
-## Task 7: Rewrite the Concise Résumé
+## Task 6: Rewrite Concise `resume.tex`
 
 **Files:**
 - Rewrite: `resume.tex`
 
-- [ ] **Step 1: Replace the unavailable template**
+- [ ] **Step 1: Make the source self-contained**
 
-Use the same self-contained `article`, geometry, titlesec, enumitem, hyperref, and ATS Unicode setup as `cv.tex`. Do not depend on `twentysecondcv.cls`, `ProfileImage.jpg`, date of birth, portraits, or skill ratings.
+Use the `article`-based ATS structure from `cv.tex`; remove `twentysecondcv.cls`, image, birth-date, and skill-scale dependencies.
 
-- [ ] **Step 2: Build a two-page maximum information hierarchy**
+- [ ] **Step 2: Create concise sections**
 
-Sections: Header; Professional Summary; Core Expertise; Experience; Selected Projects; Education. Keep bullets achievement-oriented and compress older roles into the Line Reflection progression.
+Use Header, Professional Summary, Core Expertise, Experience, Selected Projects, and Education. Compress older Line Reflection roles into a progression while retaining exact dates. Use one AI-assisted-workflow mention at most.
 
 - [ ] **Step 3: Add Field Monitor**
 
-Include exact labeled Google Play/Admin Site links and explicitly state React Native/Expo mobile plus Laravel backend/admin ownership.
+Include the exact project name, both Expo/React Native mobile and Laravel backend/admin contributions, and exact labeled Google Play/Admin Site links.
 
-- [ ] **Step 4: Run the complete source contract**
+- [ ] **Step 4: Use conservative JobReady wording**
+
+State migration/GitOps/load-testing ownership and substantial cost reduction without unverified numbers.
+
+- [ ] **Step 5: Run the complete source contract**
 
 Run: `npm run verify:positioning`
 
-Expected: `Positioning contract passed.`
+Expected: `Positioning contract passed.` No statement about compilation or PDF output.
 
-- [ ] **Step 5: Commit résumé source**
+- [ ] **Step 6: Commit source only**
 
 ```bash
 git add resume.tex
-git commit -m "docs: rebuild senior software engineer resume"
+git commit -m "docs: rebuild senior software engineer resume source"
 ```
 
-## Task 8: Protect Legacy Career Assets and Generate PDFs
+## Task 7: Full Website and Source Verification
 
 **Files:**
-- Back up outside repository: `/Users/raihanul/Desktop/portfolio-career-archive-private/`
-- Remove: four legacy public files listed in the design spec
-- Replace: `public/Raihanul_Islam_Resume.pdf`
-- Create: `public/Raihanul_Islam_CV.pdf`
-
-- [ ] **Step 1: Create and verify the external backup directory**
-
-Copy each legacy asset to the exact external directory, compare byte size/checksum, then use `git rm` on the tracked original. Do not remove an original whose backup verification fails.
-
-- [ ] **Step 2: Compile both LaTeX sources**
-
-Run:
-
-```bash
-docker run --rm -v "$PWD:/work" -w /work ghcr.io/tectonic-typesetting/tectonic:latest tectonic cv.tex
-docker run --rm -v "$PWD:/work" -w /work ghcr.io/tectonic-typesetting/tectonic:latest tectonic resume.tex
-```
-
-Expected: both commands exit `0`; root `cv.pdf` and `resume.pdf` exist.
-
-- [ ] **Step 3: Verify page counts and ATS text**
-
-Use bundled `pypdf`. Require résumé ≤2 pages, CV ≤6 pages, sensible extracted text, and expected major sections.
-
-- [ ] **Step 4: Verify Field Monitor PDF annotations**
-
-Use `pypdf` to enumerate `/Annots` URI actions in both PDFs. Require both exact URLs in both PDFs:
-
-- `https://play.google.com/store/apps/details?id=com.ferix.operatorattendance`
-- `https://fieldmonitor.ferixinfotech.com/`
-
-- [ ] **Step 5: Visually inspect every PDF page**
-
-Render PDFs to PNGs using the available PDF runtime and inspect every page at 100% for clipping, overlap, glyph issues, and awkward page breaks. Iterate LaTeX and rebuild until clean.
-
-- [ ] **Step 6: Publish repository assets**
-
-Copy verified `resume.pdf` to `public/Raihanul_Islam_Resume.pdf` and `cv.pdf` to `public/Raihanul_Islam_CV.pdf`.
-
-- [ ] **Step 7: Commit generated assets and removals**
-
-```bash
-git add resume.tex cv.tex public/Raihanul_Islam_Resume.pdf public/Raihanul_Islam_CV.pdf
-git add -u public
-git commit -m "docs: publish verified senior engineer career assets"
-```
-
-## Task 9: Full Verification and Visual QA
-
-**Files:**
-- Modify only files required to fix verification defects
+- Modify only exact files required to fix discovered defects
+- Do not modify `public/`
 
 - [ ] **Step 1: Run all automated gates**
 
@@ -374,28 +325,64 @@ npm run build
 git diff --check
 ```
 
-Expected: all commands exit `0` with no errors.
+Expected: all exit `0`.
 
-- [ ] **Step 2: Serve the production build**
+- [ ] **Step 2: Document build environment requirements**
 
-Run `npm run start` in a PTY/session. Verify `/Raihanul_Islam_Resume.pdf` and `/Raihanul_Islam_CV.pdf` return HTTP 200 and the generated files’ checksums match `public/`.
-
-- [ ] **Step 3: Visually inspect key pages**
-
-Capture and inspect Home, About, Experience, Service, and Projects at approximately 375×812 and 1440×900. Check headings, capability cards, project links, and download controls. Verify Google Play/Admin links have distinct accessible labels and no overflow.
-
-- [ ] **Step 4: Run targeted privacy/stale-content searches**
-
-Search served source and remaining public assets only. Confirm no stale three-role title, full street address, date of birth, personal physical attributes, or private references remain. Extract PDF/DOCX text before declaring binary assets clean.
-
-- [ ] **Step 5: Review final diff against the approved design**
-
-Check every design requirement, document any unavoidable limitation, and note that removed files can be recovered from `/Users/raihanul/Desktop/portfolio-career-archive-private/`. Explicitly warn that Git-history exposure is not removed by this implementation.
-
-- [ ] **Step 6: Commit verification fixes if needed**
+Run:
 
 ```bash
-git add <only-files-fixed-during-verification>
-git commit -m "fix: close portfolio verification gaps"
+rg -n 'process\.env\.[A-Z0-9_]+' pages components lib next.config.js
 ```
+
+Record variable names required for build/runtime without printing values. Distinguish optional API integrations from build blockers.
+
+- [ ] **Step 3: Serve the production build on a fixed port**
+
+Run `npm run start -- -p 3100` in a PTY/session. Verify:
+
+```bash
+curl -fsS -o /dev/null http://127.0.0.1:3100/
+curl -fsS -o /dev/null http://127.0.0.1:3100/about
+curl -fsS -o /dev/null http://127.0.0.1:3100/experience
+curl -fsS -o /dev/null http://127.0.0.1:3100/service
+curl -fsS -o /dev/null http://127.0.0.1:3100/project
+```
+
+Expected: every command exits `0`.
+
+- [ ] **Step 4: Capture exact desktop/mobile screenshots outside the repository**
+
+Create a temp directory with `mktemp -d`. For each route above, run installed Chrome headlessly at desktop and mobile sizes, for example:
+
+```bash
+'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --hide-scrollbars --window-size=1440,900 --screenshot="$QA_DIR/home-desktop.png" http://127.0.0.1:3100/
+'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --hide-scrollbars --window-size=375,812 --screenshot="$QA_DIR/home-mobile.png" http://127.0.0.1:3100/
+```
+
+Repeat for About, Experience, Service, and Projects. Inspect all ten images with the image-viewing tool. Require no clipping, overlap, broken controls, or unreadable Field Monitor actions.
+
+- [ ] **Step 5: Verify external Field Monitor URLs**
+
+```bash
+curl -L -fsS -o /dev/null 'https://play.google.com/store/apps/details?id=com.ferix.operatorattendance'
+curl -L -fsS -o /dev/null 'https://fieldmonitor.ferixinfotech.com/'
+```
+
+Expected: both exit `0`.
+
+- [ ] **Step 6: Review exact scope and status**
+
+Run:
+
+```bash
+git diff --check
+git status --short
+```
+
+Confirm no root `cv.pdf`/`resume.pdf`, screenshots, or other generated artifacts were created. Confirm `public/` is unchanged. Report that existing binary career assets were not regenerated and may remain stale/private per the user’s instruction.
+
+- [ ] **Step 7: Commit only verification fixes when needed**
+
+Stage each modified file by exact path; never use broad `git add pages components lib` or `git add -u public`.
 

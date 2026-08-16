@@ -58,7 +58,7 @@ Prioritize these case studies:
 
 Retain other projects in a secondary section with shorter descriptions. Do not lead with a catalogue of unrelated frameworks.
 
-For JobReady, retain the documented 93.5% cost-reduction outcome but avoid implying that AI tools made autonomous production decisions. Qualify capacity statements according to the repository evidence rather than presenting an unconditional user ceiling.
+For JobReady, describe substantial cloud-cost reduction without publishing an unverified percentage or dollar amount. Avoid implying that AI tools made autonomous production decisions, and qualify capacity statements rather than presenting an unconditional user ceiling.
 
 ### Metadata and Supporting Pages
 
@@ -106,17 +106,10 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 - Prefer achievement-oriented bullets over technology-only descriptions.
 - Include a concise **Field Monitor — NBR Operator Attendance** achievement with labeled Google Play and Admin Site links, covering both the Expo/React Native application and Laravel backend/admin platform.
 
-### Published Downloads
+### Existing Downloadable Assets
 
-- Compile `resume.tex` and replace `public/Raihanul_Islam_Resume.pdf`, which is the file linked from the homepage.
-- Compile `cv.tex` as `public/Raihanul_Islam_CV.pdf` so the detailed CV has a consistent generated artifact.
-- Back up legacy career assets that expose stale positioning or personal information outside the public Git repository at `/Users/raihanul/Desktop/portfolio-career-archive-private/`, verify the backup copies, and then remove the tracked originals with `git rm`. Known files to review are:
-  - `public/Raihanul_Islam_Resume_old.pdf`
-  - `public/Raihan_Resume_1_Page.pdf`
-  - `public/Raihanul_Islam_AI_Augmented_CV.docx`
-  - `public/Raihanul_Islam_AI_Augmented_Resume.docx`
-- Do not leave a tracked or publicly served legacy résumé/CV asset with the old three-role title, full street address, date of birth, or private references.
-- A filesystem move or new commit does not erase prior Git-history exposure. Report the history risk and recommend a separate coordinated history-rewrite/credential-rotation procedure if sensitive data is confirmed; do not rewrite published Git history in this task.
+- Per the user's latest instruction, update only the LaTeX source files. Do not install a LaTeX engine, compile PDFs, generate new binary assets, replace `public/Raihanul_Islam_Resume.pdf`, create a public CV PDF, move legacy career files, or rewrite Git history.
+- Existing PDF/DOCX downloads may retain stale wording or personal information. Report this limitation clearly at handoff; binary cleanup and regeneration require a separate user-authorized task.
 
 ## Privacy and Security Hygiene
 
@@ -143,67 +136,48 @@ Implementation must maintain the following claim decisions:
 | Claim | Evidence or approval | Treatment |
 |---|---|---|
 | Senior Software Engineer profile title | Explicit user instruction and approval in this task | Use as the public headline and structured-data title |
-| Line Reflection progression and June 2024 Lead start | Current `cv.tex`/portfolio agree but are not independent proof | Follow-up required: obtain explicit user confirmation before changing or republishing dates; otherwise preserve the existing detailed CV dates and do not claim the inconsistency is independently resolved |
-| Nomadiccare title, dates, and relationship to Line Reflection | Current career documents state Senior Software Engineer — Remote, 2024–Present; local repositories support technical contribution but not the employment classification | Follow-up required: obtain explicit user confirmation before describing it as “concurrent engagement”; absent confirmation, publish only the existing title/date wording without inferring employment type |
+| Line Reflection progression and June 2024 Lead start | Current `cv.tex` is the existing detailed career record | Preserve those detailed dates and align the website/`resume.tex` to them; do not claim independent external verification |
+| Nomadiccare title and dates | Current `cv.tex` states Senior Software Engineer — Remote, 2024–Present | Preserve that exact title/date wording without inferring contract, employment type, or relationship to Line Reflection |
 | NBR uses Laravel 13, signed/throttled mobile routes, organization scoping, offline sync, Swagger, and tests | `/Users/raihanul/Desktop/NBR/operator-attendance-monitoring/composer.json`, `routes/api.php`, `README.md`, application code, and tests; `/Users/raihanul/Desktop/NBR/operator-attendance-app` for the mobile app | Use as technical project evidence |
 | User personally completed both Field Monitor mobile and Laravel work | Explicit user confirmation in the 2026-08-16 request; implementation evidence in `/Users/raihanul/Desktop/NBR/operator-attendance-app` and `/Users/raihanul/Desktop/NBR/operator-attendance-monitoring` | State mobile and backend/admin contributions directly in portfolio, CV, and résumé |
 | Field Monitor public product links | User provided the Google Play and admin URLs; both returned HTTP 200 during design review | Publish labeled Google Play and Admin Site links exactly as provided |
 | epharma uses Laravel with payment, delivery, search, and regression-test work | `/Users/raihanul/Desktop/docker-multiple-php-develoment/www/php82/eph` manifests, code, documentation, tests, and personal commit history | Use as technical project evidence |
 | Nomadiccare spans React, Firebase Functions, iOS, Android, Stripe, and telehealth workflows | `/Users/raihanul/Desktop/nomadic-care/nomadiccare-web`, `nomadic-firebase-events`, `nomadiccare-ios`, and `nomadiccare-android` | Use at a summary level; exclude client-confidential implementation details |
 | JobReady migrated from AWS EKS to Vultr VKE | `/Users/raihanul/Desktop/jrv` architecture, Terraform/GitOps manifests, migration documents, and commit history | Use as project evidence while distinguishing personal ownership from team work |
-| 93.5% cost reduction | Existing claim plus `/Users/raihanul/Desktop/jrv/documents/CT-Vultr-Cost-Report.xlsx`; calculation must be checked during implementation | Use only after the report supports it; otherwise soften to “substantial cost reduction” |
+| JobReady cost reduction | Existing percentage/dollar claims are not being independently recalculated in this source-edit task | Use “substantial cloud-cost reduction”; omit percentage and dollar values |
 | Load-test capacity | `/Users/raihanul/Desktop/jr-ops/README.md` states 500 active VUs is the best-supported full-fixture operational ceiling with caveats | Do not publish an unconditional ceiling; describe evidence-gated capacity testing instead |
 | 270,000+ learners/users | No independent verification completed | Omit unless separately verified or explicitly re-approved by the user |
 
 Any new metric, employment classification, client-sensitive detail, or security claim discovered during editing must be added to this ledger with a source or omitted/softened.
 
-## LaTeX Build Strategy
+## LaTeX Source Strategy
 
-- Rewrite `resume.tex` onto the self-contained ATS-friendly `article`-based structure already used by `cv.tex`, removing the unavailable `twentysecondcv.cls` and `ProfileImage.jpg` dependencies.
-- Supported engine: `tectonic` in a disposable Docker container, so the repository does not depend on a host LaTeX installation.
-- Intended commands from the repository root:
-
-  ```sh
-  docker run --rm -v "$PWD:/work" -w /work ghcr.io/tectonic-typesetting/tectonic:latest tectonic cv.tex
-  docker run --rm -v "$PWD:/work" -w /work ghcr.io/tectonic-typesetting/tectonic:latest tectonic resume.tex
-  ```
-
-- Expected intermediate outputs: `cv.pdf` and `resume.pdf` at the repository root.
-- Copy the verified outputs to `public/Raihanul_Islam_CV.pdf` and `public/Raihanul_Islam_Resume.pdf` respectively.
-- If Docker, the image pull, TeX package resolution, or compilation is blocked, stop and report the exact blocker rather than claiming the published PDFs were updated.
+- Update `cv.tex` in its existing ATS-oriented `article` structure.
+- Rewrite `resume.tex` onto the same self-contained `article` structure, removing its references to unavailable `twentysecondcv.cls` and `ProfileImage.jpg`.
+- Verify source structure, escaped special characters, balanced environments/braces, required sections, privacy terms, and exact Field Monitor links through static checks only.
+- Do not install a LaTeX toolchain or claim that either source compiles or that any PDF was regenerated.
 
 ## Verification
 
 Before completion:
 
-1. Search the served website source (`pages/**/*.tsx`, `components/**/*.tsx`, `lib/**/*.{ts,tsx}`), `cv.tex`, `resume.tex`, and assets remaining under `public/` for stale three-role labels, inconsistent Line Reflection dates, street-address text, birth date, unnecessary personal attributes, and subjective skill percentages. Intentionally exclude `docs/`, root job-description files, `node_modules/`, `.git/`, and the external private backup directory from this served-content gate.
+1. Search the served website source (`pages/**/*.tsx`, `components/**/*.tsx`, `lib/**/*.{ts,tsx}`), `cv.tex`, and `resume.tex` for stale three-role labels, inconsistent Line Reflection dates, street-address text, birth date, unnecessary personal attributes, and subjective skill percentages. Intentionally exclude `docs/`, root job-description files, `public/` binary assets, `node_modules/`, and `.git/` from this source-edit gate.
 2. Confirm all website headings, per-page metadata, Open Graph/Twitter values, keywords, and JSON-LD use **Senior Software Engineer** as the profile identity.
 3. Confirm Laravel/PHP and React/TypeScript appear in the summary and evidence sections but are not appended to the title.
 4. Run `npm run lint` and require exit code 0.
-5. Run `npm run build` and require exit code 0. Document any environment variables required by build-time API or data fetching.
-6. Compile both LaTeX sources with the exact Docker/Tectonic commands above and require exit code 0.
-7. Require `resume.pdf` to be no more than two pages and `cv.pdf` to be no more than six pages.
-8. Extract PDF text with the bundled workspace Python runtime and `pypdf`, which is available in this environment:
-
-   ```sh
-   /Users/raihanul/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -c 'from pypdf import PdfReader; import sys; print("\n".join((p.extract_text() or "") for p in PdfReader(sys.argv[1]).pages))' resume.pdf
-   /Users/raihanul/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -c 'from pypdf import PdfReader; import sys; print("\n".join((p.extract_text() or "") for p in PdfReader(sys.argv[1]).pages))' cv.pdf
-   ```
-
-   Require extractable name, **Senior Software Engineer** title, contact details, Experience, Skills/Core Expertise, Projects, and Education text in sensible reading order.
-9. Visually inspect every generated PDF page for clipping, overlap, broken glyphs, broken links, and awkward page breaks.
-10. Replace the linked public résumé, add the public CV, and verify that `/Raihanul_Islam_Resume.pdf` resolves from a production build/server to the newly generated file.
-11. Verify the Field Monitor project displays separately labeled Google Play and Admin Site links, that both use the exact approved URLs, open safely in a new tab, and remain usable at mobile and desktop widths.
-12. Verify `cv.tex`, `resume.tex`, and extracted text from both generated PDFs contain the **Field Monitor — NBR Operator Attendance** name and explicitly cover both the Expo/React Native mobile application and Laravel backend/admin contribution. Confirm both LaTeX sources contain labeled **Google Play** and **Admin Site** links with the exact approved targets. Inspect each generated PDF’s link annotations with `pypdf` and require both exact URI targets to be present and clickable.
-13. Confirm stale three-role titles and private personal data are absent from all assets remaining under `public/`, including text extracted from PDFs and DOCX files.
-14. Enforce the AI wording rule with targeted searches: served website source contains no more than one `AI-assisted`/`AI-augmented` engineering-positioning mention in total, and each of `cv.tex` and `resume.tex` contains no more than one. Project names or necessary technology names that contain “AI” do not count unless they present AI as a professional identity.
-15. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
-16. Review the final diff against this design and report any remaining limitations honestly.
+5. Run `npm run build` and require exit code 0. Document any environment-variable names required by build-time API or data fetching without exposing values.
+6. Run static LaTeX source validation for balanced braces and environments, required sections, escaped `%`, `&`, and `_` characters, privacy terms, and stale identity strings. Do not claim compilation success.
+7. Verify the Field Monitor project displays separately labeled Google Play and Admin Site links, that both use the exact approved URLs, open safely in a new tab, and remain usable at mobile and desktop widths.
+8. Verify `cv.tex` and `resume.tex` contain the **Field Monitor — NBR Operator Attendance** name, both Expo/React Native mobile and Laravel backend/admin contributions, and labeled **Google Play**/**Admin Site** links with the exact approved targets.
+9. Enforce the AI wording rule with targeted searches: served website source contains no more than one `AI-assisted`/`AI-augmented` engineering-positioning mention in total, and each of `cv.tex` and `resume.tex` contains no more than one. Project names or necessary technology names that contain “AI” do not count unless they present AI as a professional identity.
+10. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
+11. Review the final diff against this design and report the unchanged/stale binary career-asset limitation honestly.
 
 ## Out of Scope
 
 - Redesigning the portfolio’s visual theme or navigation architecture.
-- Editing the contents of legacy DOCX/PDF résumé variants; these will be backed up outside the repository and removed from the tracked tree instead.
+- Editing, moving, deleting, or regenerating public PDF/DOCX résumé/CV assets.
 - Rewriting or sanitizing external project repositories.
 - Changing employment facts or metrics that require new user confirmation.
-- Deploying the portfolio or releasing assets to an external hosting service. Generating and replacing repository assets under `public/` is in scope.
+- Installing a LaTeX engine, compiling LaTeX, or claiming PDF/render verification.
+- Deploying the portfolio or releasing assets to an external hosting service.
