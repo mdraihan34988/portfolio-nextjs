@@ -9,7 +9,7 @@ Reposition Md Raihanul Islam consistently as a **Senior Software Engineer** acro
 1. Use **Senior Software Engineer** as the only profile headline.
 2. Describe Laravel/PHP and React/TypeScript expertise in summaries, skills, experience, and project evidence rather than in the title.
 3. Present test automation and cloud/DevOps ownership as senior-engineering differentiators.
-4. Mention AI-assisted engineering once as a delivery practice, with emphasis on human review, tests, security checks, and production verification.
+4. Mention AI-assisted engineering at most once per artifact as a delivery practice, with emphasis on human review, tests, security checks, and production verification. For this design, an artifact means the website as a whole, `cv.tex`, or `resume.tex`.
 5. Prefer concrete scope, decisions, and outcomes over long tool inventories or subjective skill percentages.
 6. Keep all dates, titles, metrics, and project descriptions consistent across the site, `cv.tex`, and `resume.tex`.
 
@@ -61,8 +61,20 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 ### Metadata and Supporting Pages
 
 - Update page titles, descriptions, navigation labels, and service copy that currently advertise three separate AI-augmented roles.
+- Update the shared metadata and structured-data defaults in `components/Container.tsx`, including page title, description, keywords, Open Graph/Twitter values inherited from page metadata, and JSON-LD `jobTitle`.
+- Use **Senior Software Engineer** as the public profile and structured-data title. Preserve **Lead Software Engineer** only as a Line Reflection employment-history title.
 - Preserve the current visual system unless text changes create an obvious layout issue.
 - Do not introduce unrelated component or design-system refactors.
+
+### Known Website Implementation Surface
+
+- `components/Container.tsx`
+- `pages/index.tsx`
+- `pages/about.tsx`
+- `pages/experience.tsx`
+- `pages/service.tsx`
+- `pages/project.tsx`
+- Any other served page found by the stale-label search that overrides title, description, keywords, or profile copy
 
 ## LaTeX Career Documents
 
@@ -89,9 +101,21 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 - Align dates, titles, metrics, contact information, and project wording with `cv.tex` and the website.
 - Prefer achievement-oriented bullets over technology-only descriptions.
 
+### Published Downloads
+
+- Compile `resume.tex` and replace `public/Raihanul_Islam_Resume.pdf`, which is the file linked from the homepage.
+- Compile `cv.tex` as `public/Raihanul_Islam_CV.pdf` so the detailed CV has a consistent generated artifact.
+- Move legacy career assets that expose stale positioning or personal information from `public/` into `private/career-archive/` using `git mv`. This keeps them recoverable in the repository while preventing the site from serving them. Known files to review are:
+  - `public/Raihanul_Islam_Resume_old.pdf`
+  - `public/Raihan_Resume_1_Page.pdf`
+  - `public/Raihanul_Islam_AI_Augmented_CV.docx`
+  - `public/Raihanul_Islam_AI_Augmented_Resume.docx`
+- Do not leave a publicly served legacy résumé/CV asset with the old three-role title, full street address, date of birth, or private references.
+
 ## Privacy and Security Hygiene
 
 - Remove personal street-address and birth-date exposure from career materials.
+- Remove unnecessary personal attributes from the public About page: birthday, calculated age, height, weight, blood group, religion, and gender.
 - Do not include private reference phone numbers or email addresses in public assets.
 - Do not expose repository secrets, credentials, database backups, client-confidential implementation details, or sensitive healthcare data in portfolio copy.
 - Security cleanup inside external project repositories is outside this implementation scope; only public-facing portfolio/CV content will be changed.
@@ -106,23 +130,62 @@ For JobReady, retain the documented 93.5% cost-reduction outcome but avoid imply
 - AI tools are supporting workflow tools, not separate job identities.
 - Technology claims must be tied to an experience or project where practical.
 
+## Claim Ledger and Evidence Gate
+
+Implementation must maintain the following claim decisions:
+
+| Claim | Evidence or approval | Treatment |
+|---|---|---|
+| Senior Software Engineer profile title | Explicit user instruction and approval in this task | Use as the public headline and structured-data title |
+| Line Reflection progression and June 2024 Lead start | Explicitly included in the user-approved design; matches current `cv.tex` | Use consistently as employment history |
+| Nomadiccare concurrent remote engagement, 2024–Present | Explicitly included in the user-approved design; supported by the local web, Firebase, iOS, and Android repositories | Label as a concurrent remote engagement without asserting a new employment type |
+| NBR uses Laravel 13, signed/throttled mobile routes, organization scoping, offline sync, Swagger, and tests | Local NBR `composer.json`, routes, README, application code, and tests | Use as technical project evidence |
+| epharma uses Laravel with payment, delivery, search, and regression-test work | Local `php82/eph` manifests, code, documentation, tests, and personal commit history | Use as technical project evidence |
+| Nomadiccare spans React, Firebase Functions, iOS, Android, Stripe, and telehealth workflows | Local Nomadiccare repositories and manifests | Use at a summary level; exclude client-confidential implementation details |
+| JobReady migrated from AWS EKS to Vultr VKE | Local JRV architecture, Terraform/GitOps manifests, migration documents, and commit history | Use as project evidence while distinguishing personal ownership from team work |
+| 93.5% cost reduction | Existing claim plus `jrv/documents/CT-Vultr-Cost-Report.xlsx`; calculation must be checked during implementation | Use only after the report supports it; otherwise soften to “substantial cost reduction” |
+| Load-test capacity | `jr-ops/README.md` states 500 active VUs is the best-supported full-fixture operational ceiling with caveats | Do not publish an unconditional ceiling; describe evidence-gated capacity testing instead |
+| 270,000+ learners/users | No independent verification completed | Omit unless separately verified or explicitly re-approved by the user |
+
+Any new metric, employment classification, client-sensitive detail, or security claim discovered during editing must be added to this ledger with a source or omitted/softened.
+
+## LaTeX Build Strategy
+
+- Rewrite `resume.tex` onto the self-contained ATS-friendly `article`-based structure already used by `cv.tex`, removing the unavailable `twentysecondcv.cls` and `ProfileImage.jpg` dependencies.
+- Supported engine: `tectonic` in a disposable Docker container, so the repository does not depend on a host LaTeX installation.
+- Intended commands from the repository root:
+
+  ```sh
+  docker run --rm -v "$PWD:/work" -w /work ghcr.io/tectonic-typesetting/tectonic:latest tectonic cv.tex
+  docker run --rm -v "$PWD:/work" -w /work ghcr.io/tectonic-typesetting/tectonic:latest tectonic resume.tex
+  ```
+
+- Expected intermediate outputs: `cv.pdf` and `resume.pdf` at the repository root.
+- Copy the verified outputs to `public/Raihanul_Islam_CV.pdf` and `public/Raihanul_Islam_Resume.pdf` respectively.
+- If Docker, the image pull, TeX package resolution, or compilation is blocked, stop and report the exact blocker rather than claiming the published PDFs were updated.
+
 ## Verification
 
 Before completion:
 
-1. Search the repository for stale role labels, inconsistent Line Reflection dates, street-address text, birth date, and subjective skill percentages.
-2. Run the project lint command.
-3. Run the production Next.js build.
-4. Compile both `cv.tex` and `resume.tex` using the repository’s available LaTeX toolchain.
-5. Confirm that both PDFs exist and inspect their page count and extracted text.
-6. Visually inspect all generated PDF pages for clipping, overlap, broken links, and awkward page breaks.
-7. Review the final diff against this design and report any remaining limitations honestly.
+1. Search all source and public assets for stale three-role labels, inconsistent Line Reflection dates, street-address text, birth date, unnecessary personal attributes, and subjective skill percentages.
+2. Confirm all website headings, per-page metadata, Open Graph/Twitter values, keywords, and JSON-LD use **Senior Software Engineer** as the profile identity.
+3. Confirm Laravel/PHP and React/TypeScript appear in the summary and evidence sections but are not appended to the title.
+4. Run `npm run lint` and require exit code 0.
+5. Run `npm run build` and require exit code 0. Document any environment variables required by build-time API or data fetching.
+6. Compile both LaTeX sources with the exact Docker/Tectonic commands above and require exit code 0.
+7. Require `resume.pdf` to be no more than two pages and `cv.pdf` to be no more than six pages.
+8. Use `pdftotext` on both PDFs. Require extractable name, **Senior Software Engineer** title, contact details, Experience, Skills/Core Expertise, Projects, and Education text in sensible reading order.
+9. Visually inspect every generated PDF page for clipping, overlap, broken glyphs, broken links, and awkward page breaks.
+10. Replace the linked public résumé, add the public CV, and verify that `/Raihanul_Islam_Resume.pdf` resolves from a production build/server to the newly generated file.
+11. Confirm stale three-role titles and private personal data are absent from all assets remaining under `public/`, including text extracted from PDFs and DOCX files.
+12. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
+13. Review the final diff against this design and report any remaining limitations honestly.
 
 ## Out of Scope
 
 - Redesigning the portfolio’s visual theme or navigation architecture.
-- Editing DOCX/PDF résumé variants unless separately requested.
+- Editing the contents of legacy DOCX/PDF résumé variants; these will be archived outside `public/` instead.
 - Rewriting or sanitizing external project repositories.
 - Changing employment facts or metrics that require new user confirmation.
 - Deploying the portfolio or publishing the generated PDFs.
-
