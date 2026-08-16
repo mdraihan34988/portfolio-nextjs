@@ -194,10 +194,11 @@ Before completion:
 9. Visually inspect every generated PDF page for clipping, overlap, broken glyphs, broken links, and awkward page breaks.
 10. Replace the linked public résumé, add the public CV, and verify that `/Raihanul_Islam_Resume.pdf` resolves from a production build/server to the newly generated file.
 11. Verify the Field Monitor project displays separately labeled Google Play and Admin Site links, that both use the exact approved URLs, open safely in a new tab, and remain usable at mobile and desktop widths.
-12. Confirm stale three-role titles and private personal data are absent from all assets remaining under `public/`, including text extracted from PDFs and DOCX files.
-13. Enforce the AI wording rule with targeted searches: served website source contains no more than one `AI-assisted`/`AI-augmented` engineering-positioning mention in total, and each of `cv.tex` and `resume.tex` contains no more than one. Project names or necessary technology names that contain “AI” do not count unless they present AI as a professional identity.
-14. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
-15. Review the final diff against this design and report any remaining limitations honestly.
+12. Verify `cv.tex`, `resume.tex`, and extracted text from both generated PDFs contain the **Field Monitor — NBR Operator Attendance** name and explicitly cover both the Expo/React Native mobile application and Laravel backend/admin contribution. Confirm both LaTeX sources contain labeled **Google Play** and **Admin Site** links with the exact approved targets. Inspect each generated PDF’s link annotations with `pypdf` and require both exact URI targets to be present and clickable.
+13. Confirm stale three-role titles and private personal data are absent from all assets remaining under `public/`, including text extracted from PDFs and DOCX files.
+14. Enforce the AI wording rule with targeted searches: served website source contains no more than one `AI-assisted`/`AI-augmented` engineering-positioning mention in total, and each of `cv.tex` and `resume.tex` contains no more than one. Project names or necessary technology names that contain “AI” do not count unless they present AI as a professional identity.
+15. Visually inspect the homepage, About, Experience, Services, and Projects pages at approximately 375×812 and 1440×900. Require no clipped headings, overlapping cards, or broken download controls.
+16. Review the final diff against this design and report any remaining limitations honestly.
 
 ## Out of Scope
 
