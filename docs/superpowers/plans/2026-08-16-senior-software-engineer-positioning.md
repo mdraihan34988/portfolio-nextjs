@@ -389,7 +389,7 @@ Send Ctrl-C to the PTY/session that runs `npm run start -- -p 3100` and confirm 
 
 - [ ] **Step 7: Commit exact-path verification fixes when needed**
 
-If visual or automated verification required changes, stage each modified file by exact path, commit with `git commit -m "fix: close portfolio verification gaps"`, and rerun Steps 1–5. Never use broad `git add pages components lib` or `git add -u public`.
+If visual or automated verification required changes, stage each modified file by exact path, commit with `git commit -m "fix: close portfolio verification gaps"`, and rerun Steps 1–6 so any restarted production server is also stopped. Never use broad `git add pages components lib` or `git add -u public`.
 
 - [ ] **Step 8: Review the complete implementation range and clean state**
 
