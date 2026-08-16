@@ -78,7 +78,7 @@ export default function Container(props) {
     description: `Md. Raihanul Islam is an AI-augmented Software Developer, Test Engineer, and DevOps Engineer specializing in React, Next.js, Node.js, Laravel, Spring Boot, Firebase, Swift, Kotlin, Playwright, Maestro, k6, Kubernetes, Terraform, healthcare platforms, SaaS, eCommerce, CRM, LMS, and scalable full-stack systems.`,
     image: 'https://mdraihan.netlify.app/avatar.jpg',
     keywords:
-      'Md Raihanul Islam, Raihanul Islam, AI-Augmented Software Developer, AI-Augmented Test Engineer, AI-Augmented DevOps Engineer, Lead Software Engineer, Senior Software Engineer, Full Stack Developer, React Developer, Next.js Developer, Node.js Developer, Laravel Developer, Spring Boot Developer, JavaScript Developer, TypeScript Developer, Playwright, Maestro, k6, K8sGPT, Kubernetes, Terraform, Healthcare Software Engineer, SaaS Developer, Dhaka Bangladesh Software Engineer',
+      'Md Raihanul Islam, Raihanul Islam, AI-Augmented Software Developer, AI-Augmented Test Engineer, AI-Augmented DevOps Engineer, Senior Software Engineer, Senior Software Engineer, Full Stack Developer, React Developer, Next.js Developer, Node.js Developer, Laravel Developer, Spring Boot Developer, JavaScript Developer, TypeScript Developer, Playwright, Maestro, k6, K8sGPT, Kubernetes, Terraform, Healthcare Software Engineer, SaaS Developer, Dhaka Bangladesh Software Engineer',
     type: 'website',
     ...customMeta
   };
@@ -90,7 +90,7 @@ export default function Container(props) {
     url: 'https://mdraihan.netlify.app',
     image: meta.image,
     jobTitle: [
-      'Lead Software Engineer',
+      'Senior Software Engineer',
       'Senior Software Engineer',
       'AI-Augmented Software Developer',
       'AI-Augmented Test Engineer',

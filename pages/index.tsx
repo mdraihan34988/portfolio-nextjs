@@ -267,7 +267,7 @@ export default function Home() {
               </h1>
               <h2 className="text-gray-700 dark:text-gray-200 mb-4 leading-7">
                 <span className="block">
-                  Lead Software Engineer at{' '}
+                  Senior Software Engineer at{' '}
                   <Link href="https://linereflection.com/" passHref>
                     <a target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-blue-600 dark:hover:text-blue-400">
                       Line Reflection LTD

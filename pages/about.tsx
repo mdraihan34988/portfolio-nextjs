@@ -18,7 +18,7 @@ export default function About() {
         </h1>
         <div className="mb-8 prose dark:prose-dark px-6">
           <h3>Job Title</h3>
-          <p>Md. Raihanul Islam, AI-augmented Software Developer, AI-augmented Test Engineer, AI-augmented DevOps Engineer, Lead Software Engineer at <b><Link target="_blank" href={"https://linereflection.com/"} passHref className='cursor-pointer'>Line Reflection LTD</Link></b>, and Senior Software Engineer at <b><Link target="_blank" href={"https://nomadiccare.com.au/"} passHref className='cursor-pointer'>Nomadiccare</Link></b> Remote</p>
+          <p>Md. Raihanul Islam, AI-augmented Software Developer, AI-augmented Test Engineer, AI-augmented DevOps Engineer, Senior Software Engineer at <b><Link target="_blank" href={"https://linereflection.com/"} passHref className='cursor-pointer'>Line Reflection LTD</Link></b>, and Senior Software Engineer at <b><Link target="_blank" href={"https://nomadiccare.com.au/"} passHref className='cursor-pointer'>Nomadiccare</Link></b> Remote</p>
           <h3>Bio</h3>
           <p>I am a full-stack software engineer focused on building scalable, maintainable, and user-friendly business systems, then verifying and operating them with practical automation. I have {moment().diff(moment("2021-06-01"), 'years')} years of professional industry experience and {moment().diff(moment("2019-06-01"), 'years')} years of hands-on software development experience across React, Next.js, Node.js, Laravel, Spring Boot, Firebase, MySQL, MSSQL, React Native / Expo, Swift, Kotlin, Docker, Kubernetes, and cloud deployment workflows.</p>
           <p>At Line Reflection LTD, I lead development for production applications across SaaS, eCommerce, CRM, LMS, finance, healthcare, workforce, and payment-enabled platforms. Recent work includes AI-augmented DevOps for CodersTrust JobReady and JRV (AWS EKS to Vultr VKE migration, Terraform, FluxCD/GitOps, Cloudflare, Vault, Velero, Prometheus/Grafana/Loki, Trivy/Kyverno, and K8sGPT), JR-Ops k6 load testing, NBR Operator Attendance, Great American Rickshaw Hunt, and epharma. At Nomadiccare, I work as a Senior Software Engineer on connected healthcare products across web, iOS, Android, and Firebase Cloud Functions, applying AI-augmented development with Claude Code plus Playwright and Maestro test automation.</p>
@@ -72,7 +72,7 @@ export default function About() {
           </ul> */}
           <h3>Personal Information</h3>
           <ul className="flex gap-6 flex-col md:flex-row about-ul ">
-            <li className=" w-full md:w-1/2"><span className="font-bold">Work : </span>Lead Software Engineer</li>
+            <li className=" w-full md:w-1/2"><span className="font-bold">Work : </span>Senior Software Engineer</li>
             <li className=" w-full md:w-1/2"><span className="font-bold">Freelance : </span>Available</li>
           </ul>
           <ul className="flex gap-6 flex-col md:flex-row about-ul">
