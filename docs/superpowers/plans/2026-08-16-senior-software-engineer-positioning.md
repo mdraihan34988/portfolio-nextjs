@@ -40,6 +40,10 @@
 - Create: `scripts/verify-positioning.mjs`
 - Modify: `package.json`
 
+- [ ] **Step 0: Record the implementation base SHA**
+
+Run `git rev-parse HEAD` before the first production-file change and retain the full output as `BASE_SHA` in the execution notes. Use that literal SHA for the final cross-commit diff; do not rely on an environment variable surviving separate shell sessions.
+
 - [ ] **Step 1: Create a recursive served-source collector**
 
 Collect `.tsx`, `.ts`, and `.js` files beneath `pages/`, `components/`, and `lib/`, excluding `node_modules`. Read those files plus `cv.tex` and `resume.tex`.
@@ -62,15 +66,15 @@ Accumulate and print all failures, then exit `1` when any assertion fails. Requi
 
 - [ ] **Step 3: Add complete Field Monitor assertions**
 
-Require website and both LaTeX files to contain:
+Require website and both LaTeX files to contain one associated project entry with:
 
-- `Field Monitor` and `NBR Operator Attendance`.
+- The normalized exact name `Field Monitor — NBR Operator Attendance` (accept the LaTeX-safe `Field Monitor --- NBR Operator Attendance` representation in `.tex` source).
 - Expo/React Native mobile contribution.
 - Laravel backend/admin contribution.
 - Exact Google Play URL.
 - Exact Admin Site URL.
 
-Require `pages/project.tsx` to contain link labels `Google Play` and `Admin Site`. Require `components/Projects.tsx` to render each project link with its label, `target="_blank"`, and `rel="noopener noreferrer"`.
+Scope these checks to the same Field Monitor project object/LaTeX project block so unrelated occurrences cannot satisfy the contract. Require `pages/project.tsx` to contain link labels `Google Play` and `Admin Site`. Require `components/Projects.tsx` to render each project link with its label, `target="_blank"`, and `rel="noopener noreferrer"`.
 
 - [ ] **Step 4: Add LaTeX structural checks**
 
@@ -353,14 +357,22 @@ Expected: every command exits `0`.
 
 - [ ] **Step 4: Capture exact desktop/mobile screenshots outside the repository**
 
-Create a temp directory with `mktemp -d`. For each route above, run installed Chrome headlessly at desktop and mobile sizes, for example:
+Preflight Chrome, create a temp directory, and capture every route/viewport pair with this exact loop:
 
 ```bash
-'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --hide-scrollbars --window-size=1440,900 --screenshot="$QA_DIR/home-desktop.png" http://127.0.0.1:3100/
-'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --hide-scrollbars --window-size=375,812 --screenshot="$QA_DIR/home-mobile.png" http://127.0.0.1:3100/
+CHROME_BIN='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+test -x "$CHROME_BIN"
+QA_DIR="$(mktemp -d)"
+for route_spec in 'home|/' 'about|/about' 'experience|/experience' 'service|/service' 'projects|/project'; do
+  page_name="${route_spec%%|*}"
+  page_path="${route_spec#*|}"
+  "$CHROME_BIN" --headless --disable-gpu --hide-scrollbars --window-size=1440,900 --screenshot="$QA_DIR/${page_name}-desktop.png" "http://127.0.0.1:3100${page_path}"
+  "$CHROME_BIN" --headless --disable-gpu --hide-scrollbars --window-size=375,812 --screenshot="$QA_DIR/${page_name}-mobile.png" "http://127.0.0.1:3100${page_path}"
+done
+find "$QA_DIR" -maxdepth 1 -type f -name '*.png' | sort
 ```
 
-Repeat for About, Experience, Service, and Projects. Inspect all ten images with the image-viewing tool. Require no clipping, overlap, broken controls, or unreadable Field Monitor actions.
+Expected: exactly ten PNG paths. Inspect all ten images with the image-viewing tool. Require no clipping, overlap, broken controls, or unreadable Field Monitor actions.
 
 - [ ] **Step 5: Verify external Field Monitor URLs**
 
@@ -371,18 +383,22 @@ curl -L -fsS -o /dev/null 'https://fieldmonitor.ferixinfotech.com/'
 
 Expected: both exit `0`.
 
-- [ ] **Step 6: Review exact scope and status**
+- [ ] **Step 6: Stop the production server**
+
+Send Ctrl-C to the PTY/session that runs `npm run start -- -p 3100` and confirm the process exits.
+
+- [ ] **Step 7: Commit exact-path verification fixes when needed**
+
+If visual or automated verification required changes, stage each modified file by exact path, commit with `git commit -m "fix: close portfolio verification gaps"`, and rerun Steps 1–5. Never use broad `git add pages components lib` or `git add -u public`.
+
+- [ ] **Step 8: Review the complete implementation range and clean state**
 
 Run:
 
 ```bash
-git diff --check
-git status --short
+git diff --check <BASE_SHA>..HEAD
+git diff --exit-code <BASE_SHA>..HEAD -- public/
+git status --porcelain
 ```
 
-Confirm no root `cv.pdf`/`resume.pdf`, screenshots, or other generated artifacts were created. Confirm `public/` is unchanged. Report that existing binary career assets were not regenerated and may remain stale/private per the user’s instruction.
-
-- [ ] **Step 7: Commit only verification fixes when needed**
-
-Stage each modified file by exact path; never use broad `git add pages components lib` or `git add -u public`.
-
+Replace `<BASE_SHA>` with the literal full SHA recorded in Task 1. Expected: both diff commands exit `0`, `git status --porcelain` prints nothing, and no root `cv.pdf`/`resume.pdf`, screenshots, or generated artifacts exist. Report that existing binary career assets were not regenerated and may remain stale/private per the user’s instruction.

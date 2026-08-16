@@ -42,7 +42,7 @@ Reposition Md Raihanul Islam consistently as a **Senior Software Engineer** acro
   - Software Engineer: June 2022–June 2024
   - Lead Software Engineer: June 2024–Present
 - Keep the site-level identity as Senior Software Engineer even though the current employer title is Lead Software Engineer.
-- Describe Nomadiccare as a concurrent remote engineering engagement and avoid ambiguous wording about duplicate full-time roles.
+- Use the existing factual wording **Senior Software Engineer — Remote (Nomadiccare), 2024–Present** without inferring contract type, employment type, or its relationship to Line Reflection.
 - Focus bullets on ownership, architecture, mentoring, production delivery, and measurable outcomes.
 
 ### Projects
@@ -89,7 +89,7 @@ For JobReady, describe substantial cloud-cost reduction without publishing an un
 - Replace the “AI-Augmented Positioning” section with a concise **Core Expertise** or **Engineering Profile** section.
 - Rewrite the professional summary to emphasize Laravel/PHP, React/TypeScript, architecture, APIs, databases, tests, and production delivery.
 - Preserve the complete Line Reflection progression and align all dates with the portfolio.
-- Clearly label Nomadiccare as a concurrent remote engagement.
+- Preserve **Senior Software Engineer — Remote, 2024–Present** for Nomadiccare without adding an inferred engagement classification.
 - Consolidate excessive technology lists and prioritize evidence-backed skills.
 - Keep relevant education, awards, selected projects, and measurable outcomes.
 - Include **Field Monitor — NBR Operator Attendance** as a selected project with both the Google Play and admin-site links. State the Expo/React Native mobile contribution and Laravel backend/admin contribution explicitly rather than collapsing it into a backend-only entry.
@@ -123,7 +123,7 @@ For JobReady, describe substantial cloud-cost reduction without publishing an un
 
 - Primary identity: Senior Software Engineer.
 - Current employer title: Lead Software Engineer, Line Reflection LTD, June 2024–Present.
-- Nomadiccare: concurrent remote Senior Software Engineer engagement, 2024–Present.
+- Nomadiccare: Senior Software Engineer — Remote, 2024–Present; no inferred contract/employment classification.
 - Experience: 5+ years.
 - Preferred spelling: eCommerce, React, TypeScript, Laravel, PHPUnit, Kubernetes, GitOps.
 - AI tools are supporting workflow tools, not separate job identities.
