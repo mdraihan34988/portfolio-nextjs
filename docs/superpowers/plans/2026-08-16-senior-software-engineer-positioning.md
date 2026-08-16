@@ -162,7 +162,7 @@ Use Senior Software Engineer title/metadata. Emphasize architecture, Laravel/PHP
 
 - [ ] **Step 2: Align Experience to `cv.tex`**
 
-Show Lead Software Engineer at Line Reflection as June 2024–Present and add the earlier Software Engineer, Associate, and Intern progression with the locked dates. Use `Senior Software Engineer — Remote (Nomadiccare), 2024–Present` without describing contract/employment type. Prefer ownership/outcomes over tool catalogues.
+Show Senior Software Engineer at Line Reflection as June 2024–Present and add the earlier Software Engineer, Associate, and Intern progression with the locked dates. Use `Senior Software Engineer — Remote (Nomadiccare), 2024–Present` without describing contract/employment type. Prefer ownership/outcomes over tool catalogues.
 
 - [ ] **Step 3: Rewrite Services**
 

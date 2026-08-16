@@ -1,762 +1,188 @@
-\documentclass[10pt, letterpaper]{article}
+\documentclass[10pt,letterpaper]{article}
 
-% Packages:
-\usepackage[
-    ignoreheadfoot, % set margins without considering header and footer
-    top=2 cm, % seperation between body and page edge from the top
-    bottom=2 cm, % seperation between body and page edge from the bottom
-    left=2 cm, % seperation between body and page edge from the left
-    right=2 cm, % seperation between body and page edge from the right
-    footskip=1.0 cm, % seperation between body and footer
-    % showframe % for debugging
-]{geometry} % for adjusting page geometry
-\usepackage{titlesec} % for customizing section titles
-\usepackage{tabularx} % for making tables with fixed width columns
-\usepackage{array} % tabularx requires this
-\usepackage[dvipsnames]{xcolor} % for coloring text
-\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
-\usepackage{enumitem} % for customizing lists
-\usepackage{fontawesome5} % for using icons
-\usepackage{amsmath} % for math
-\usepackage[
-    pdftitle={Md Raihanul Islam's CV},
-    pdfauthor={Md Raihanul Islam},
-    pdfcreator={LaTeX with RenderCV},
-    colorlinks=true,
-    urlcolor=primaryColor
-]{hyperref} % for links, metadata and bookmarks
-\usepackage[pscoord]{eso-pic} % for floating text on the page
-\usepackage{calc} % for calculating lengths
-\usepackage{bookmark} % for bookmarks
-\usepackage{lastpage} % for getting the total number of pages
-\usepackage{changepage} % for one column entries (adjustwidth environment)
-\usepackage{paracol} % for two and three column entries
-\usepackage{ifthen} % for conditional statements
-\usepackage{needspace} % for avoiding page brake right after the section title
-\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+\usepackage[margin=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
 
-% Ensure that generate pdf is machine readable/ATS parsable:
-\ifPDFTeX
-    \input{glyphtounicode}
-    \pdfgentounicode=1
-    % \usepackage[T1]{fontenc} % this breaks sb2nov
-    \usepackage[utf8]{inputenc}
-    \usepackage{lmodern}
-\fi
+\definecolor{primary}{RGB}{0,79,144}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
 
+\newcommand{\role}[4]{%
+  \textbf{#1} \hfill \textbf{#2}\\
+  \textit{#3} \hfill \textit{#4}\par
+}
 
-
-% Some settings:
-\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
-\pagestyle{empty} % no header or footer
-\setcounter{secnumdepth}{0} % no section numbering
-\setlength{\parindent}{0pt} % no indentation
-\setlength{\topskip}{0pt} % no top skip
-\setlength{\columnsep}{0cm} % set column seperation
-\makeatletter
-\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
-\patchcmd{\ps@customFooterStyle}{\thepage}{
-    \color{gray}\textit{\small Md Raihanul Islam - Page \thepage{} of \pageref*{LastPage}}
-}{}{} % replace number by desired string
-\makeatother
-\pagestyle{customFooterStyle}
-
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
-
-\titlespacing{\section}{
-    % left space:
-    -1pt
-}{
-    % top space:
-    0.3 cm
-}{
-    % bottom space:
-    0.2 cm
-} % section title spacing
-
-\renewcommand\labelitemi{$\circ$} % custom bullet points
-\newenvironment{highlights}{
-    \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
-        partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=0.4 cm + 10pt
-    ]
-}{
-    \end{itemize}
-} % new environment for highlights
-
-\newenvironment{highlightsforbulletentries}{
-    \begin{itemize}[
-        topsep=0.10 cm,
-        parsep=0.10 cm,
-        partopsep=0pt,
-        itemsep=0pt,
-        leftmargin=10pt
-    ]
-}{
-    \end{itemize}
-} % new environment for highlights for bullet entries
-
-
-\newenvironment{onecolentry}{
-    \begin{adjustwidth}{
-        0.2 cm + 0.00001 cm
-    }{
-        0.2 cm + 0.00001 cm
-    }
-}{
-    \end{adjustwidth}
-} % new environment for one column entries
-
-\newenvironment{twocolentry}[2][]{
-    \onecolentry
-    \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 4.5 cm}
-    \begin{paracol}{2}
-}{
-    \switchcolumn \raggedleft \secondColumn
-    \end{paracol}
-    \endonecolentry
-} % new environment for two column entries
-
-\newenvironment{header}{
-    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
-}{
-    \par\kern\topsep
-} % new environment for the header
-
-\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
-  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
-    \put(
-        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
-        \LenToUnit{\paperheight-1.0 cm}
-    ){\vtop{{\null}\makebox[0pt][c]{
-    }}}%
-  }%
-}%
-
-% save the original href command in a new command:
-\let\hrefWithoutArrow\href
-
-% new command for external links:
-\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
-
+\newcommand{\project}[2]{%
+  \textbf{#1}\par
+  #2\par
+}
 
 \begin{document}
-    \newcommand{\AND}{\unskip
-        \cleaders\copy\ANDbox\hskip\wd\ANDbox
-        \ignorespaces
-    }
-    \newsavebox\ANDbox
-    \sbox\ANDbox{}
 
-    \placelastupdatedtext
-    \begin{header}
-        \textbf{\fontsize{24 pt}{24 pt}\selectfont Md Raihanul Islam}
-
-        \vspace{0.10 cm}
-
-        {\large AI-Augmented Software Developer \,|\, AI-Augmented Test Engineer \,|\, AI-Augmented DevOps Engineer}
-
-        \vspace{0.3 cm}
-
-        \normalsize
-        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}House no. 824, Road no. Sastapur Moddapara, Fatulla, Narayanganj, Dhaka -- 1400, Bangladesh}%
-        \newline
-        \kern 0.25 cm%
-        \AND%
-        \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{mailto:mdraihanulislam716@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}mdraihanulislam716@gmail.com}}%
-        \kern 0.25 cm%
-        \AND%
-        \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{tel:+8801780034452}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+880 1780034452}}%
-        \kern 0.25 cm%
-        \AND%
-        \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{https://mdraihan.netlify.app/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}mdraihan.netlify.app}}%
-        \kern 0.25 cm%
-        \AND%
-        \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{https://linkedin.com/in/mdraihanulislam}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}mdraihanulislam}}%
-        \kern 0.25 cm%
-        \AND%
-        \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{https://github.com/mdraihan34988}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}mdraihan34988}}%
-    \end{header}
-
-    \vspace{0.3 cm - 0.3 cm}
-
-
-    \section{Professional Summary}
-
-        \begin{onecolentry}
-            AI-augmented Software Developer, Test Engineer, and DevOps Engineer with 5+ years of professional experience building scalable SaaS, healthcare, eCommerce, CRM, LMS, workforce, and payment-enabled platforms. Currently Senior Software Engineer at Line Reflection LTD and Senior Software Engineer (Remote) at Nomadiccare (Australia). Specialise in React.js, Next.js, Node.js, Laravel, Spring Boot, Firebase, Swift, Kotlin, React Native / Expo, Docker, Kubernetes, Terraform, and cloud-native delivery. Recent work combines production development with AI-assisted workflows: Nomadiccare web/iOS/Android healthcare suite with Playwright and Maestro automation; CodersTrust JobReady AWS EKS to Vultr VKE migration with 93.5\% cost reduction; JR-Ops k6 load-testing packages; NBR operator attendance mobile/admin platform; Great American Rickshaw Hunt bilingual QR PWA; and epharma Laravel/React healthcare commerce.
-        \end{onecolentry}
-
-    \section{AI-Augmented Positioning}
-
-        \begin{onecolentry}
-            \begin{highlights}
-                \item \textbf{AI-augmented Software Developer:} Use Claude Code, Codex, Cursor, Goose, Minimax, and OpenCode for architecture exploration, implementation planning, code review, refactoring, documentation, and faster delivery across React, Next.js, Laravel, Spring Boot, Firebase, Swift, Kotlin, and React Native products.
-                \item \textbf{AI-augmented Test Engineer:} Design practical automated test coverage using Playwright for web E2E, Maestro for iOS/Android E2E, k6 for authenticated load tests, PHPUnit / Laravel feature tests, Node test suites, and API verification with Swagger/OpenAPI-backed workflows.
-                \item \textbf{AI-augmented DevOps Engineer:} Apply K8sGPT, Codex, Claude, Terraform, Kubernetes, FluxCD/GitOps, Cloudflare, Vault / External Secrets, Velero, Prometheus, Grafana, Loki, Trivy, and Kyverno for infrastructure analysis, migration, observability, security checks, backup readiness, and operational decision-making.
-            \end{highlights}
-        \end{onecolentry}
-
-
-    \section{Education}
-
-        \begin{twocolentry}{
-            \textit{July 2017 -- Jan 2021}}
-            \textbf{\href{https://www.aiub.edu/}{American International University-Bangladesh (AIUB)}}
-
-            \textit{Bachelor of Science in Computer Science \& Engineering}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item GPA: 3.99/4.0 (\href{https://drive.google.com/file/d/1WhhhojIyD00yvsM7STNcfNzR6TNMbvKB/view?usp=sharing}{View Certificate})
-            \end{highlights}
-        \end{onecolentry}
-
-        \begin{twocolentry}{
-            \textit{2014 -- 2016}}
-            \textbf{\href{https://cambrian.edu.bd/metropolitan/}{Higher Secondary Certificate (HSC)}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item GPA: 5.00/5.00 (\href{https://drive.google.com/file/d/1OBJqogVBL4kLggNRW4aWBMvXRi_GirsB/view?usp=sharing}{View Certificate})
-            \end{highlights}
-        \end{onecolentry}
-
-
-    \section{Experience}
-
-        \begin{twocolentry}{
-        \textit{Middle Badda, Dhaka}
-        \textit{June 2024 -- Present}}
-            \textbf{Senior Software Engineer}
-
-            \textit{\href{https://linereflection.com/}{Line Reflection LTD}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Lead solution architecture, full-stack development, code review, technical planning, and delivery coordination across SaaS, healthcare, eCommerce, CRM, LMS, finance, and payment platforms
-                \item Distribute and guide work of junior developers and UI/UX designers; conduct code reviews and technical planning sessions
-                \item Full-stack development: Node.js, Laravel, Spring Boot, ASP.NET Core (C\#), React.js, Next.js, Angular, NestJS; mobile: Kotlin (Android), Swift (iOS); databases: MySQL, MSSQL, PostgreSQL
-                \item \textbf{AI-augmented DevOps (CodersTrust JobReady / JRV):} Led migration from AWS EKS to Vultr Kubernetes Engine (VKE), achieving 93.5\% cloud cost reduction (\textasciitilde\$37,260/year saved); applied Claude, Codex, and K8sGPT across Terraform IaC, FluxCD/GitOps, Cloudflare Tunnel/WAF, Vault / External Secrets, Velero backups, Prometheus, Grafana, Loki, Trivy, and Kyverno
-                \item \textbf{AI-augmented testing (JR-Ops):} Built k6 authenticated learner load-test packages and strict evidence gates for Moodle/JobReady capacity, stress, and cliff investigations, including all-layer telemetry, fixture validation, and production-safe runbooks
-                \item Deployment via Docker, AWS, Google Cloud Run, Kubernetes, and CI/CD pipelines
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-        \textit{Australia (Remote)}
-        \textit{2024 -- Present}}
-            \textbf{Senior Software Engineer -- Remote}
-
-            \textit{\href{https://nomadiccare.com.au/}{Nomadiccare}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Building a connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia
-                \item \textbf{Web Portal (React.js):} care plan management, patient health task tracking, provider directory, HealthEngine appointment booking, telehealth video \& chat, Stripe subscription billing, Google Drive integration, SMS/OTP, fall prevention, admin management
-                \item \textbf{iOS (Swift):} health monitoring tasks (blood pressure, blood glucose, BMI, sleep, steps, weight, calories, pain level), gamified progress \& badges, telehealth chat via Firebase RTDB, care buddy, referrals, onboarding
-                \item \textbf{Android (Kotlin):} full feature mirror of iOS app; production \& staging environments, APK/AAB release pipeline; versioned Android builds (1.2.x)
-                \item \textbf{Backend:} Firebase Cloud Functions (Node.js, australia-southeast1) --- 14 API domains covering auth, health task completion, Stripe billing, SMS/OTP, video/telehealth, webhooks, and Firestore scheduled triggers
-                \item \textbf{AI \& automation:} Claude Code (AI-augmented development), GitHub Actions / Firebase deployment workflows, Playwright (web E2E testing), Maestro (automated mobile E2E testing for Android and iOS)
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-        \textit{Middle Badda, Dhaka}
-        \textit{June 2022 -- June 2024}}
-            \textbf{Software Engineer}
-
-            \textit{\href{https://linereflection.com/}{Line Reflection LTD}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Full-stack development across multiple client products using Node.js, Laravel, Spring Boot, ASP.NET Core (C\#), React.js, Next.js, Angular; database design (MySQL, MSSQL, PostgreSQL)
-                \item Solution architecture design, UML database modelling, customer requirement analysis and feedback resolution
-                \item Deployment of solutions via Docker, AWS, and Google Cloud Run
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-        \textit{Middle Badda, Dhaka}
-        \textit{June 2021 -- June 2022}}
-            \textbf{Associate Software Engineer}
-
-            \textit{\href{https://linereflection.com/}{Line Reflection LTD}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Full-stack development using Node.js, Laravel, ASP.NET Core, React.js, Next.js
-                \item Customer requirement analysis and feedback resolution; deployment of developed solutions
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-        \textit{Mohakhali DOHS, Dhaka}
-        \textit{Jan 2021 -- May 2021}}
-            \textbf{Software Engineer Intern}
-
-            \textit{\href{https://linereflection.com/}{Line Reflection LTD}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Integrated Figma designs into frontend using React.js and Next.js
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-        \textit{Kuratoli, Dhaka}
-        \textit{Sep 2020 -- Dec 2020}}
-            \textbf{Teaching Assistant}
-
-            \textit{\href{https://www.aiub.edu/}{American International University-Bangladesh (AIUB)}}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Assisted the professor in developing course materials, formulating examination questions, and evaluating student performance for Web Technologies and C\# courses
-                \item Supported students in lab classes to understand and resolve programming tasks
-            \end{highlights}
-        \end{onecolentry}
-
-
-    \section{Research Experience}
-
-        \begin{samepage}
-            \begin{twocolentry}{
-                May 2020 -- Dec 2020
-            }
-                \textbf{Blood Donation System Design using Blockchain}
-
-                \vspace{0.10 cm}
-
-                \mbox{Undergraduate Thesis Research Work}
-            \end{twocolentry}
-
-            \vspace{0.10 cm}
-
-            \begin{onecolentry}
-                {Supervisor: Tohedul Islam}
-            \end{onecolentry}
-        \end{samepage}
-
-
-    \section{Awards and Achievements}
-
-        \begin{samepage}
-            \begin{twocolentry}{
-                \textit{\href{https://drive.google.com/file/d/134CeYSip9xAbblZ2lYfqW40yW8jKX_6w/view?usp=sharing}{View Certificate}}
-            }
-                \textbf{Summa Cum Laude}
-
-                \vspace{0.10 cm}
-
-                \mbox{from American International University-Bangladesh for academic excellence}
-            \end{twocolentry}
-
-            \vspace{0.10 cm}
-
-            \begin{twocolentry}{
-                \textit{\href{https://drive.google.com/file/d/1eVGm_7XB6WDGLBgC7CEb6vQd8ZXBH1Df/view?usp=sharing}{Fall 2018--2019}},
-                \href{https://drive.google.com/file/d/1Woqqf4nYCTQybLgJl_WuiPfQWWTMUnOt/view?usp=sharing}{Spring 2018--2019}
-            }
-                \textbf{Dean's List Honors}
-
-                \vspace{0.10 cm}
-
-                \mbox{from American International University-Bangladesh (two semesters, 4.00 GPA each)}
-
-                \vspace{0.10 cm}
-
-                \textbf{Academic Scholarship}
-
-                \vspace{0.10 cm}
-                \mbox{from American International University-Bangladesh --- 70\% tuition fee waiver for exceptional academic performance}
-            \end{twocolentry}
-
-            \vspace{0.10 cm}
-        \end{samepage}
-
-
-    \section{Projects}
-
-        \begin{twocolentry}{
-            \textit{\href{https://www.jobready.global/}{jobready.global}}}
-            \textbf{CodersTrust JobReady -- AI-augmented DevOps}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item AI-augmented DevOps and test engineering for a workforce development SaaS platform serving 270,000+ learners in Bangladesh
-                \item Led full migration from AWS EKS to Vultr Kubernetes (VKE), reducing cloud costs by 93.5\% (\textasciitilde\$37,260/year saved)
-                \item Applied Claude, Codex, and K8sGPT for infrastructure analysis, k6 load-testing, performance optimisation, and operational decisions
-                \item \textbf{Stack:} Kubernetes, Vultr VKE, FluxCD/GitOps, Terraform IaC, Docker, Cloudflare Tunnel/WAF, Vault / External Secrets, Velero, k6, Prometheus, Grafana, Loki, Trivy, Kyverno, Claude, Codex, K8sGPT; platforms: Moodle LMS, WordPress+WooCommerce, Mautic CRM, Shlink, LimeSurvey
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://nomadiccare.com.au/}{nomadiccare.com.au}}}
-            \textbf{Nomadiccare -- Connected Healthcare Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia
-                \item \textbf{Web Portal (React.js):} care plan management, patient health task tracking, provider directory, HealthEngine appointment booking, telehealth video \& chat, Stripe subscription billing, SMS/OTP, Google Drive integration, fall prevention, admin management
-                \item \textbf{iOS (Swift) \& Android (Kotlin):} health monitoring tasks (blood pressure, blood glucose, BMI, sleep, steps, weight, calories, pain level), gamified progress \& badges, telehealth chat via Firebase RTDB, care buddy, referrals, onboarding
-                \item \textbf{Backend:} Firebase Cloud Functions (Node.js, australia-southeast1) --- 14 API domains: auth, health task completion, Stripe billing, SMS/OTP, video/telehealth, webhooks, Firestore triggers
-                \item \textbf{AI \& automation:} Claude Code (AI-augmented development), Playwright (web E2E testing), Maestro (automated mobile E2E testing), GitHub Actions / Firebase deployment workflows
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://fieldmonitor.ferixinfotech.com/}{Admin} / \href{https://fieldmonitor.ferixinfotech.com/operator}{Operator}}}
-            \textbf{NBR Operator Attendance Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a mobile attendance and monitoring system with Expo / React Native operator app, Laravel 13 backend, MySQL database, Swagger/OpenAPI documentation, Docker local stack, and server-rendered admin panel
-                \item Implemented role-based admin access, organization scoping, reports, device history, activity logs, mobile registration APIs, reCAPTCHA v3, offline attendance queues, reconnect sync, and work-area request logging
-                \item \textbf{Testing:} Laravel PHPUnit unit/feature coverage, Node test suites for mobile utilities/offline sync, Swagger documentation tests, domain schema tests, mobile security tests, and admin panel feature tests
-                \item \textbf{Links:} Admin --- \href{https://fieldmonitor.ferixinfotech.com/}{fieldmonitor.ferixinfotech.com}; Operator --- \href{https://fieldmonitor.ferixinfotech.com/operator}{fieldmonitor.ferixinfotech.com/operator}
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://freedom250treasurehunt.com/}{freedom250treasurehunt.com}}}
-            \textbf{Great American Rickshaw Hunt -- Bilingual QR PWA}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a bilingual English/Bangla QR scavenger hunt PWA for US Embassy Dhaka where participants scan 54 American-state-themed rickshaws, unlock state information, join leaderboards, and qualify for coupon/prize rewards
-                \item \textbf{Stack:} React 18, TypeScript, Vite, React Router, Tailwind CSS, shadcn/ui, Radix, Lucide, TanStack Query, i18next, html5-qrcode, Lovable Cloud / PostgreSQL 15 with RLS, GoTrue auth, Edge Functions, Storage, Supabase Realtime chat
-                \item \textbf{Testing:} Playwright E2E coverage for authentication, admin dashboard, content management, coupon/award logic, prizes, super-admin roles, audit log, and access control
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://epharma.com.bd/}{epharma.com.bd}}}
-            \textbf{Pharmacy \& Healthcare Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed an online pharmacy and healthcare ordering platform with product catalog, medicine ordering workflows, and customer management
-                \item \textbf{Stack:} Laravel 8, React.js, Blade, Bootstrap, MySQL, Laravel Scout / Meilisearch, Pathao courier integration, barcode/PDF/export tooling; \textbf{Payment:} UCB, Nagad, Bkash; \textbf{Hosted:} Digital Ocean
-                \item \textbf{Testing:} PHPUnit unit and feature tests for order completion emails, courier collect amount, customer address CRUD/ownership/default rules, payment link generation, delivery route safety, trusted browser, account lock, refund merging, and payment sync services
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://orsfx.com/}{orsfx.com}}}
-            \textbf{ORSFX -- Trading CRM \& Monitoring Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed a CRM, TGR, and IB module to manage MetaTrader 5 trading software users, fund distribution, profit reporting, and agent commission workflows
-                \item \textbf{Stack:} ASP.NET Core (C\#), React.js, Tailwind CSS, MSSQL; \textbf{Hosted:} AWS
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://ifii.ca/}{ifii.ca}}}
-            \textbf{IFII -- Website with CRM \& CMS}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed a website with CRM and CMS for a Canadian client to manage customers and grow business
-                \item \textbf{Stack:} NestJS (microservice), Next.js, Bootstrap, MongoDB; \textbf{Other:} Docker, Postman; \textbf{Hosted:} AWS EC2
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://truehealthbooster.com/}{truehealthbooster}}}
-            \textbf{Natural Supplements eCommerce Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed a supplements and wellness product selling platform
-                \item \textbf{Stack:} Laravel, React.js, Blade, Bootstrap, MySQL; \textbf{Payment:} NMI; \textbf{Hosted:} Digital Ocean
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://www.twtor.xyz/}{twtor.xyz}}}
-            \textbf{Online Learning Platform (Twtor)}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed an online tutoring platform where users can create study groups, upload materials, and host online sessions
-                \item \textbf{Stack:} Laravel, Next.js, React.js (Admin Panel), Tailwind CSS, MySQL; \textbf{Other:} Docker, Zoom SDK, Algolia; \textbf{Payment:} Stripe; \textbf{Hosted:} Google Cloud Run
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://filemyvisa.com/}{filemyvisa.com}}}
-            \textbf{US Immigration Form Filing Website}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Developed a guided US immigration form filing website with step-by-step application flows and admin management
-                \item \textbf{Stack:} Node.js, Next.js, React.js (Admin Panel), Bootstrap, MSSQL; \textbf{Other:} Docker, Postman; \textbf{Payment:} Authorize.net, Square; \textbf{Hosted:} Google Cloud Run
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://global-gr.jp/}{global-gr.jp}}}
-            \textbf{Global Technologies -- Corporate Website}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a responsive corporate website for a Japanese client
-                \item \textbf{Stack:} HTML, Tailwind CSS, JavaScript
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://peakfund.net/}{peakfund.net}}}
-            \textbf{Fundraising Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a fundraising platform for organisations to create campaigns and receive donations
-                \item \textbf{Stack:} WordPress, MySQL
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{2025}}
-            \textbf{WCIS School Management Software}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a school management system covering accounting, inventory, appraisal, leave management, and student results
-                \item \textbf{Stack:} Laravel, React.js, MySQL, Bootstrap
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{2024}}
-            \textbf{Tender \& Inventory Management System}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a tender and inventory management system for business operations
-                \item \textbf{Stack:} Laravel, React.js, MySQL, Bootstrap
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{2023}}
-            \textbf{Employee Recognition Platform}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Built a Slack-integrated employee recognition platform and automated attendance system
-                \item \textbf{Stack:} Angular, Spring Boot, Tailwind CSS, Docker, Redis, Kafka, PostgreSQL; Slack Bot API
-            \end{highlights}
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{twocolentry}{
-            \textit{\href{https://github.com/mdraihan34988/FullStack_IMS}{GitHub}}}
-            \textbf{Full Stack Inventory Management System (ASP.NET)}
-        \end{twocolentry}
-
-        \vspace{0.10 cm}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item \textbf{Stack:} ASP.NET Web API 2, Entity Framework (Code First), Generic Repository Pattern, REST API, HATEOAS, jQuery, Ajax, Bootstrap 4, MSSQL
-            \end{highlights}
-        \end{onecolentry}
-
-
-    \section{MOOCS}
-        \begin{onecolentry}
-            \begin{highlights}
-                \item Python Data Structures from Coursera. \href{https://coursera.org/share/ddd781371535809cbc45708b97af6e9d}{View Certificate}
-                \item Build a Simple App in Android Studio with Java from Coursera. \href{https://coursera.org/share/d3ea633228fd16eea02b75f566c739e6}{View Certificate}
-                \item AI for Everyone from Coursera. \href{https://coursera.org/share/af226b838ed0da331f29c4a36d16b5c1}{View Certificate}
-            \end{highlights}
-        \end{onecolentry}
-
-
-    \section{Technical Skills}
-
-        \begin{onecolentry}
-            \textbf{Programming Languages:} JavaScript, TypeScript, PHP, Java, Kotlin, Swift, C\#
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Frameworks \& Libraries:} React.js, Next.js, Node.js, Express.js, Laravel, Spring Boot, NestJS, ASP.NET Core, Angular, Redux Toolkit, Tailwind CSS, Bootstrap
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Mobile:} Swift (iOS -- Nomadiccare), Kotlin (Android -- Nomadiccare), React Native / Expo (NBR Operator Attendance)
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Databases:} MySQL, MSSQL, PostgreSQL, MongoDB, Firebase / Firestore, Redis
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Cloud \& DevOps:} AWS, Google Cloud Run, Docker, Kubernetes, Vultr VKE, Terraform, FluxCD/GitOps, GitHub Actions, Firebase deploys, Cloudflare, Vault / External Secrets, Velero, Prometheus, Grafana, Loki, Trivy, Kyverno, CI/CD Pipelines
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Testing \& Automation:} Playwright, Maestro, k6, PHPUnit, Node test runner, Swagger/OpenAPI, Postman, Firebase emulators
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Other:} Git, REST API, Stripe, Twilio, HealthEngine, Google Drive API, Google Calendar API, Postman, Figma, Zoom SDK, Algolia, Meilisearch
-        \end{onecolentry}
-
-        \vspace{0.2 cm}
-
-        \begin{onecolentry}
-            \textbf{Languages:} English, Bangla
-        \end{onecolentry}
-
-
-    \section{AI \& Automation Tools}
-
-        \begin{onecolentry}
-            \begin{highlights}
-                \item \textbf{Claude Code} --- AI-augmented software development (Nomadiccare healthcare platform)
-                \item \textbf{OpenAI Codex} --- AI-assisted coding and infrastructure decisions (CodersTrust JobReady)
-                \item \textbf{K8sGPT} --- Kubernetes cluster analysis and AI-driven infrastructure operations
-                \item \textbf{Goose} --- AI developer agent for local automation and development workflows
-                \item \textbf{Minimax, OpenCode} --- AI coding assistants for development productivity
-                \item \textbf{Cursor} --- AI-powered code editor for accelerated development workflows
-                \item \textbf{Playwright} --- Web E2E test automation (browser testing across Chromium, Firefox, WebKit)
-                \item \textbf{Maestro} --- Automated mobile E2E test automation (iOS \& Android, Nomadiccare)
-                \item \textbf{k6} --- Authenticated load testing, stress testing, capacity investigations, and performance evidence capture for JobReady/JR-Ops
-            \end{highlights}
-        \end{onecolentry}
-
-
-    \section{References}
-
-        \begin{onecolentry}
-            \begin{minipage}[t]{0.47\linewidth}
-                \textbf{Saiful Islam Raju} \\
-                Chief Executive Officer \\
-                Line Reflection LTD, \\
-                Dhaka, Bangladesh. \\
-                Phone -- +880 1742089259 \\
-                E-mail -- \hrefWithoutArrow{mailto:saiful.raju@linereflection.com}{saiful.raju@linereflection.com}
-            \end{minipage}
-            \hfill
-            \begin{minipage}[t]{0.47\linewidth}
-                \textbf{Dr. Md. Masuduzzaman} \\
-                Postdoctoral Fellow, \\
-                Kumoh National Institute of Technology, \\
-                Gumi, South Korea. \\
-                Phone -- (054) 478-7468 \\
-                E-mail -- \hrefWithoutArrow{mailto:masud.prince@kumoh.ac.kr}{masud.prince@kumoh.ac.kr}
-            \end{minipage}
-        \end{onecolentry}
-
+\begin{center}
+  {\LARGE\bfseries Md. Raihanul Islam}\\[3pt]
+  {\large Senior Software Engineer}\\[5pt]
+  Dhaka, Bangladesh \;|\;
+  \href{mailto:mdraihanulislam716@gmail.com}{mdraihanulislam716@gmail.com} \;|\;
+  \href{tel:+8801780034452}{+880 1780034452}\\
+  \href{https://mdraihan.netlify.app/}{Portfolio} \;|\;
+  \href{https://linkedin.com/in/mdraihanulislam}{LinkedIn} \;|\;
+  \href{https://github.com/mdraihan34988}{GitHub}
+\end{center}
+
+\section{Professional Summary}
+
+Senior Software Engineer with 5+ years of experience delivering production web,
+mobile, API, data, and cloud systems. Strongest in Laravel/PHP and React/TypeScript,
+with practical ownership across architecture, relational databases, integrations,
+automated testing, code review, release planning, and production support. Domain
+experience includes workforce monitoring, healthcare, eCommerce, SaaS, CRM, learning,
+payments, and operational platforms. Uses AI-assisted engineering workflows selectively,
+while keeping human review, tests, security checks, and production verification central
+to delivery decisions.
+
+\section{Core Expertise}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.2cm}X@{}}
+Full-Stack Engineering & Laravel, PHP, React, TypeScript, Next.js, Node.js, REST APIs, responsive product interfaces \\
+Mobile Engineering & Expo, React Native, Swift, Kotlin, secure storage, offline-first synchronization \\
+APIs \& Data & MySQL, PostgreSQL, MSSQL, Firebase/Firestore, authentication, RBAC, organization scoping, integrations \\
+Quality Engineering & PHPUnit, Playwright, Maestro, Node test runner, k6, Swagger/OpenAPI, code review \\
+Cloud Delivery & Docker, Kubernetes, Terraform, FluxCD/GitOps, GitHub Actions, AWS, Cloudflare, observability \\
+Leadership & Architecture, technical planning, mentoring, delivery coordination, incident investigation, documentation \\
+\end{tabularx}
+
+\section{Experience}
+
+\role{Senior Software Engineer}{June 2024--Present}{Line Reflection LTD}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Lead solution planning and delivery across backend, frontend, mobile, testing,
+        cloud infrastructure, and production operations for commercial products.
+  \item Translate business requirements into technical boundaries, data models, APIs,
+        delivery plans, and reviewable implementation increments.
+  \item Review code, mentor engineers, coordinate releases, and improve maintainability,
+        automated coverage, observability, security checks, and operational readiness.
+  \item Led the JobReady migration from AWS EKS to Vultr Kubernetes Engine using
+        Terraform and FluxCD/GitOps, resulting in substantial cloud-cost reduction.
+  \item Built evidence-gated k6 investigation packages and telemetry checks for
+        performance and capacity analysis across CDN, ingress, application, database,
+        cluster, and load-generator layers.
+\end{itemize}
+
+\role{Software Engineer}{June 2022--June 2024}{Line Reflection LTD}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Delivered full-stack features using Laravel/PHP, React/TypeScript, Node.js,
+        REST APIs, MySQL/MSSQL, and cloud deployment workflows.
+  \item Implemented healthcare, commerce, learning, CRM, workforce, and payment
+        workflows including administration tools and third-party integrations.
+  \item Added automated tests and release checks for data ownership, order processing,
+        payments, courier workflows, account protection, and API behavior.
+\end{itemize}
+
+\role{Associate Software Engineer}{June 2021--June 2022}{Line Reflection LTD}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Built and maintained customer-facing applications, administration panels,
+        APIs, and relational database workflows in collaboration with product teams.
+  \item Participated in estimation, peer review, defect investigation, testing, and
+        production release support.
+\end{itemize}
+
+\role{Software Engineer Intern}{January 2021--May 2021}{Line Reflection LTD}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Contributed frontend and backend features while learning the team's coding,
+        review, testing, and deployment practices.
+\end{itemize}
+
+\role{Senior Software Engineer --- Remote}{2024--Present}{Nomadiccare}{Australia}
+\begin{itemize}
+  \item Contribute across a connected healthcare suite comprising a React care-team
+        portal, native Swift and Kotlin patient applications, and Firebase/Node.js services.
+  \item Deliver care-plan, health-task, telehealth, document, billing, notification,
+        and provider-integration workflows with attention to data and release quality.
+  \item Build Playwright web coverage, Maestro mobile coverage, and GitHub Actions /
+        Firebase release workflows for the cross-platform product.
+\end{itemize}
+
+\role{Teaching Assistant}{2020--2021}{American International University-Bangladesh}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Supported Web Technologies and C\# courses through demonstrations,
+        documentation, practical exercises, and student guidance.
+\end{itemize}
+
+\section{Selected Projects}
+
+\project{Field Monitor --- NBR Operator Attendance}{
+  Paired workforce-monitoring product with an Expo/React Native Android application
+  and a Laravel 13/MySQL backend and administration site. Contributed GPS attendance,
+  device registration, secure local storage, HMAC request signing, offline queueing
+  and reconnect synchronization, organization scoping, RBAC, reporting, activity logs,
+  Swagger/OpenAPI documentation, PHPUnit coverage, and Node tests.\\
+  \textbf{Google Play:} \href{https://play.google.com/store/apps/details?id=com.ferix.operatorattendance}{play.google.com/store/apps/details?id=com.ferix.operatorattendance}\\
+  \textbf{Admin Site:} \href{https://fieldmonitor.ferixinfotech.com/}{fieldmonitor.ferixinfotech.com}
+}
+
+\project{epharma --- Pharmacy \& Healthcare Platform}{
+  Contributed to a production Laravel/PHP and React commerce platform spanning medicine
+  catalog and ordering, customer addresses, courier and payment integrations, refunds,
+  account protection, PDF exports, barcode support, search, and PHPUnit coverage.\\
+  \textbf{Site:} \href{https://www.epharma.com.bd/}{epharma.com.bd}
+}
+
+\project{Nomadiccare}{
+  Connected healthcare product spanning React web, Swift iOS, Kotlin Android, and
+  Firebase/Node.js services. Delivered clinical and patient workflows, integrations,
+  automated browser/mobile tests, and release automation.\\
+  \textbf{Site:} \href{https://nomadiccare.com.au/}{nomadiccare.com.au}
+}
+
+\project{CodersTrust JobReady / JR-Ops}{
+  Led Kubernetes migration and GitOps delivery work with Terraform, FluxCD, Cloudflare,
+  Prometheus, Grafana, security tooling, backup workflows, and operational runbooks,
+  producing substantial cloud-cost reduction. Built validated k6 investigation packages
+  for evidence-based production performance analysis.\\
+  \textbf{Site:} \href{https://www.jobready.global/}{jobready.global}
+}
+
+\section{Additional Projects}
+
+\begin{itemize}
+  \item \textbf{Great American Rickshaw Hunt:} bilingual React/TypeScript QR scavenger-hunt
+        PWA with leaderboard, rewards, moderation, RBAC, audit logging, and Playwright tests.
+  \item \textbf{ORSFX:} trading CRM and monitoring platform using React, ASP.NET Core,
+        MSSQL, and MetaTrader 5 integration.
+  \item \textbf{Twtor:} learning and administration platform using Laravel, Next.js,
+        React, MSSQL, Docker, Stripe, and cloud delivery.
+  \item \textbf{FileMyVisa:} guided immigration filing and administration platform using
+        Next.js, React, Node.js, MSSQL, and payment integrations.
+  \item \textbf{LoopStar:} employee recognition product using Angular, Spring Boot,
+        PostgreSQL, Redis, Kafka, and Docker.
+\end{itemize}
+
+\section{Education}
+
+\textbf{Bachelor of Science in Computer Science \& Engineering} \hfill July 2017--January 2021\\
+American International University-Bangladesh (AIUB) \hfill CGPA: 3.99/4.00
+
+\vspace{4pt}
+\textbf{Higher Secondary Certificate} \hfill 2014--2016\\
+Metropolitan College \hfill GPA: 5.00/5.00
+
+\section{Awards \& Languages}
+
+\begin{itemize}
+  \item Summa Cum Laude; Dean's List Honors; AIUB Academic Scholarship.
+  \item Languages: Bangla and English.
+\end{itemize}
 
 \end{document}

@@ -111,6 +111,24 @@ export default function Projects({ project }) {
           {project.description}
         </p>
 
+        {project.links && project.links.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {project.links.map((link) => (
+              <a
+                key={`${project.name}-${link.label}`}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.name}: ${link.label}`}
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-blue-700 dark:bg-blue-900 dark:text-blue-50 dark:hover:border-blue-600 dark:hover:bg-blue-800 dark:focus:ring-offset-gray-900"
+              >
+                <MdOutlineLink className="h-4 w-4" />
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
+        )}
+
         <div className="flex items-center gap-1.5 flex-wrap">
           {project.tools.map((tool, index) => {
             return (

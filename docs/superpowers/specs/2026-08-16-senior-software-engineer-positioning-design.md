@@ -40,8 +40,8 @@ Reposition Md Raihanul Islam consistently as a **Senior Software Engineer** acro
   - Software Engineer Intern: January–May 2021
   - Associate Software Engineer: June 2021–June 2022
   - Software Engineer: June 2022–June 2024
-  - Lead Software Engineer: June 2024–Present
-- Keep the site-level identity as Senior Software Engineer even though the current employer title is Lead Software Engineer.
+  - Senior Software Engineer: June 2024–Present
+- Keep the site-level identity and current Line Reflection title as Senior Software Engineer.
 - Use the existing factual wording **Senior Software Engineer — Remote (Nomadiccare), 2024–Present** without inferring contract type, employment type, or its relationship to Line Reflection.
 - Focus bullets on ownership, architecture, mentoring, production delivery, and measurable outcomes.
 
@@ -64,7 +64,7 @@ For JobReady, describe substantial cloud-cost reduction without publishing an un
 
 - Update page titles, descriptions, navigation labels, and service copy that currently advertise three separate AI-augmented roles.
 - Update the shared metadata and structured-data defaults in `components/Container.tsx`, including page title, description, keywords, Open Graph/Twitter values inherited from page metadata, and JSON-LD `jobTitle`.
-- Use **Senior Software Engineer** as the public profile and structured-data title. Preserve **Lead Software Engineer** only as a Line Reflection employment-history title.
+- Use **Senior Software Engineer** as the public profile, structured-data title, and current Line Reflection employment-history title.
 - Preserve the current visual system unless text changes create an obvious layout issue.
 - Do not introduce unrelated component or design-system refactors.
 
@@ -122,7 +122,7 @@ For JobReady, describe substantial cloud-cost reduction without publishing an un
 ## Content Consistency Rules
 
 - Primary identity: Senior Software Engineer.
-- Current employer title: Lead Software Engineer, Line Reflection LTD, June 2024–Present.
+- Current employer title: Senior Software Engineer, Line Reflection LTD, June 2024–Present.
 - Nomadiccare: Senior Software Engineer — Remote, 2024–Present; no inferred contract/employment classification.
 - Experience: 5+ years.
 - Preferred spelling: eCommerce, React, TypeScript, Laravel, PHPUnit, Kubernetes, GitOps.

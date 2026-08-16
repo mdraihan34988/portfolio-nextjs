@@ -1,155 +1,107 @@
 import Link from 'next/link';
-import Image from 'next/future/image';
 
 import Container from 'components/Container';
+
+const lineReflectionRoles = [
+  {
+    title: 'Senior Software Engineer',
+    dates: 'June 2024–Present',
+    summary:
+      'Lead solution planning and delivery across web, backend, mobile, testing, and production operations. Review code, mentor engineers, coordinate releases, and improve architecture and delivery practices across client products.'
+  },
+  {
+    title: 'Software Engineer',
+    dates: 'June 2022–June 2024',
+    summary:
+      'Delivered full-stack product features with Laravel/PHP, React/TypeScript, APIs, relational databases, payment and courier integrations, automated tests, and cloud deployment workflows.'
+  },
+  {
+    title: 'Associate Software Engineer',
+    dates: 'June 2021–June 2022',
+    summary:
+      'Built and maintained customer-facing applications and administration tools, collaborated on API and database changes, and strengthened release quality through testing and peer review.'
+  },
+  {
+    title: 'Software Engineer Intern',
+    dates: 'January 2021–May 2021',
+    summary:
+      'Contributed production-ready frontend and backend features while learning the team’s development, review, testing, and deployment practices.'
+  }
+];
 
 export default function Experience() {
   return (
     <Container
-        title="Experience – Md. Raihanul Islam | AI-Augmented Software, Testing & DevOps"
-        description="Professional experience of Md. Raihanul Islam, AI-augmented Software Developer, Test Engineer, and DevOps Engineer specializing in full-stack web applications, mobile apps, healthcare platforms, SaaS, eCommerce, CRM, LMS, automated testing, and cloud-native systems."
+      title="Experience – Md. Raihanul Islam | Senior Software Engineer"
+      description="Senior Software Engineer experience across architecture, Laravel/PHP, React/TypeScript, APIs, mobile applications, automated testing, cloud delivery, and technical leadership."
     >
-        <div className="flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full pt-4">
-            <div className="section-title flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full">
-                <h3 className=" font-bold text-xl md:text-3xl tracking-tight text-black dark:text-white">Work Experience</h3>
-                <div className="flex flex-col w-full py-3 transition-all">
-                <div className="metric-card portfolio-card p-5 md:p-6">
-                <div className="flex items-start justify-between gap-3">
-                <Link href="https://linereflection.com/" passHref>
-                    <a target="_blank" rel="noopener noreferrer" className="company-badge mb-0 max-w-[calc(100%-140px)] sm:max-w-[360px]">
-                        <Image
-                            alt="Line Reflection LTD logo"
-                            height={34}
-                            width={34}
-                            src="/assets/line-reflection-mark.png"
-                            className="object-contain"
-                        />
-                        <span>Line Reflection LTD</span>
-                    </a>
-                </Link>
-                <div
-                    className=
-                    'w-[128px] shrink-0 transition-all rounded-xl text-gray-900 dark:text-gray-100 bg-gradient-to-r p-1 from-[#D8B4FE] to-[#818CF8] sm:w-[170px]'
-                >
-                    <div className="flex min-h-[40px] items-center bg-white dark:bg-gray-900 rounded-lg justify-center text-sm font-semibold sm:text-base">
-                        2021 - Present
-                    </div>
+      <div className="mx-auto mb-16 flex w-full max-w-2xl flex-col items-start justify-center pt-4">
+        <h1 className="mb-2 text-xl font-bold tracking-tight text-black dark:text-white md:text-3xl">
+          Experience
+        </h1>
+        <p className="mb-6 leading-7 text-gray-600 dark:text-gray-300">
+          A progression from hands-on feature delivery to technical leadership,
+          with continued ownership across architecture, implementation, quality,
+          and production operations.
+        </p>
+
+        <section className="w-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-6">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+              <Link href="https://linereflection.com/">
+                <a target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
+                  Line Reflection LTD
+                </a>
+              </Link>
+            </h2>
+            <span className="text-sm font-semibold text-gray-500">Dhaka, Bangladesh</span>
+          </div>
+
+          <div className="mt-5 space-y-5">
+            {lineReflectionRoles.map((role) => (
+              <article key={role.title} className="border-l-2 border-blue-500 pl-4">
+                <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                  <h3 className="font-semibold text-gray-900 dark:text-white">{role.title}</h3>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">{role.dates}</span>
                 </div>
-                </div>
-                    <h2 className="font-bold mt-5 text-lg"><Link href="https://linereflection.com/"><a target="_blank" rel="noopener noreferrer" className="portfolio-link">Senior Software Engineer (Line Reflection LTD)</a></Link></h2>
-                        <div className="mt-2 leading-7 text-gray-700 dark:text-gray-200">
-                            I currently work as Senior Software Engineer at Line Reflection LTD, building and maintaining production applications across healthcare, SaaS, CRM, eCommerce, LMS, workforce, finance, and payment-focused systems. My responsibilities include solution architecture, frontend implementation, backend API development, database design, code review, technical planning, deployment support, automated testing strategy, and delivery coordination. I lead AI-augmented DevOps for the CodersTrust JobReady/JRV platform — a Kubernetes migration from AWS EKS to Vultr VKE — using Claude, Codex, and K8sGPT to drive infrastructure decisions, load testing, observability, security checks, and performance optimization.
-                            <ul className="mt-2 px-6 list-disc">
-                                    <li>Backend: <span className="font-bold"> Node.js, Laravel, Spring Boot </span></li>
-                                    <li>Frontend:<span className="font-bold"> React.js, Next.js </span></li>
-                                    <li>Mobile:<span className="font-bold"> React Native / Expo, Swift, Kotlin </span></li>
-                                    <li>Database:<span className="font-bold"> MySQL, MSSQL, PostgreSQL, Firebase / Firestore </span></li>
-                                    <li>Testing:<span className="font-bold"> Playwright, Maestro, k6, PHPUnit, Node test runner, Swagger/OpenAPI </span></li>
-                                    <li>Delivery:<span className="font-bold"> Docker, AWS, Google Cloud Run, Firebase deploys, CI/CD, FluxCD/GitOps, Kubernetes, Terraform </span></li>
-                                    <li>AI DevOps:<span className="font-bold"> Claude, Codex, K8sGPT, Prometheus, Grafana, Loki, Vault, Velero, Trivy, Kyverno </span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex flex-col w-full py-3 transition-all">
-                <div className="metric-card portfolio-card p-5 md:p-6">
-                <div className="flex items-start justify-between gap-3">
-                <Link href="https://nomadiccare.com.au/" passHref>
-                    <a target="_blank" rel="noopener noreferrer" className="company-badge mb-0 max-w-[calc(100%-140px)] sm:max-w-[360px]">
-                        <Image
-                            alt="Nomadiccare logo"
-                            height={34}
-                            width={34}
-                            src="/assets/nomadiccare-mark.png"
-                            className="object-contain"
-                        />
-                        <span>Nomadiccare</span>
-                    </a>
-                </Link>
-                <div
-                    className=
-                    'w-[128px] shrink-0 transition-all rounded-xl text-gray-900 dark:text-gray-100 bg-gradient-to-r p-1 from-[#6EE7B7] via-[#3B82F6] to-[#9333EA] sm:w-[170px]'
-                >
-                    <div className="flex min-h-[40px] items-center bg-white dark:bg-gray-900 rounded-lg justify-center text-sm font-semibold sm:text-base">
-                        Current
-                    </div>
-                </div>
-                </div>
-                    <h2 className="font-bold mt-5 text-lg"><Link href="https://nomadiccare.com.au/"><a target="_blank" rel="noopener noreferrer" className="portfolio-link">Senior Software Engineer - Remote (Nomadiccare)</a></Link></h2>
-                        <div className="mt-2 leading-7 text-gray-700 dark:text-gray-200">
-                            I work remotely as a Senior Software Engineer on Nomadiccare — a connected healthcare SaaS platform serving clinicians, care teams, and patients across Australia. I contribute across the full cross-platform suite using AI-augmented development workflows with Claude Code, Playwright for web E2E testing, Maestro for mobile E2E testing, and Firebase/GitHub Actions deployment workflows.
-                            <ul className="mt-2 px-6 list-disc">
-                                    <li>Web Portal:<span className="font-bold"> React.js </span> — care plan management, patient health task tracking, provider directory, HealthEngine appointment booking, telehealth video &amp; chat, health notes, document workflows, Google Drive integration, progress &amp; badges, Stripe subscription billing, SMS/OTP notifications, fall prevention, admin management</li>
-                                    <li>iOS:<span className="font-bold"> Swift </span> — patient app for health monitoring tasks (blood pressure, blood glucose, BMI, sleep, steps, weight, calories, pain level), gamified progress &amp; badges, telehealth chat via Firebase RTDB, care buddy, referrals, onboarding</li>
-                                    <li>Android:<span className="font-bold"> Kotlin (v1.2.x) </span> — full feature mirror of iOS, production &amp; staging environments, APK/AAB release pipeline</li>
-                                    <li>Backend:<span className="font-bold"> Firebase Cloud Functions (Node.js, australia-southeast1) </span> — 14 API domains covering auth, health task completion, Stripe billing, SMS/OTP, video/telehealth, webhooks, Firestore scheduled triggers</li>
-                                    <li>AI &amp; Automation:<span className="font-bold"> Claude Code </span> (AI-augmented development), <span className="font-bold">Playwright</span> (web E2E test automation), <span className="font-bold">Maestro</span> (mobile E2E test automation), <span className="font-bold">GitHub Actions/Firebase</span> deployment workflows</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex flex-col w-full py-3 transition-all">
-                <div className="metric-card portfolio-card p-5 md:p-6">
-                <div className="flex items-start justify-between gap-3">
-                <Link href="https://www.aiub.edu/" passHref>
-                    <a target="_blank" rel="noopener noreferrer" className="company-badge mb-0 max-w-[calc(100%-140px)] sm:max-w-[360px]">
-                        <Image
-                            alt="American International University-Bangladesh logo"
-                            height={34}
-                            width={34}
-                            src="/assets/aiub-logo.svg"
-                            className="object-contain"
-                        />
-                        <span>AIUB</span>
-                    </a>
-                </Link>
-                <div
-                    className=
-                    'w-[128px] shrink-0 transition-all rounded-xl text-gray-900 dark:text-gray-100 bg-gradient-to-r p-1 from-[#D8B4FE] to-[#818CF8] sm:w-[170px]'
-                >
-                    <div className="flex min-h-[40px] items-center bg-white dark:bg-gray-900 rounded-lg justify-center text-sm font-semibold sm:text-base">
-                        2020 - 2021 
-                    </div>
-                </div>
-                </div>
-                    <h2 className="font-bold mt-5 text-lg"><Link href="https://www.aiub.edu/"><a target="_blank" rel="noopener noreferrer" className="portfolio-link">Teaching Assistant (American International University-Bangladesh)</a></Link></h2>
-                        <p className="mt-2 leading-7 text-gray-700 dark:text-gray-200">
-                        I worked as a Teaching Assistant at American International University-Bangladesh for Web Technologies and C# courses. I supported course delivery by preparing documentation, demo projects, slides, and hands-on guidance for students learning programming and web development fundamentals.
-                        </p>
-                    </div>
-                </div>
-                <div className="flex flex-col w-full py-3 transition-all">
-                <div className="metric-card portfolio-card p-5 md:p-6">
-                <div className="flex items-start justify-between gap-3">
-                <Link href="https://www.aiub.edu/" passHref>
-                    <a target="_blank" rel="noopener noreferrer" className="company-badge mb-0 max-w-[calc(100%-140px)] sm:max-w-[360px]">
-                        <Image
-                            alt="American International University-Bangladesh logo"
-                            height={34}
-                            width={34}
-                            src="/assets/aiub-logo.svg"
-                            className="object-contain"
-                        />
-                        <span>AIUB Computer Club</span>
-                    </a>
-                </Link>
-                <div
-                    className=
-                    'w-[128px] shrink-0 transition-all rounded-xl text-gray-900 dark:text-gray-100 bg-gradient-to-r p-1 from-[#FDE68A] via-[#FCA5A5] to-[#FECACA] sm:w-[170px]'
-                >
-                    <div className="flex min-h-[40px] items-center bg-white dark:bg-gray-900 rounded-lg justify-center text-sm font-semibold sm:text-base">
-                        2019 - 2021 
-                    </div>
-                </div>
-                </div>
-                    <h2 className="font-bold mt-5 text-lg"><Link href="https://www.aiub.edu/"><a target="_blank" rel="noopener noreferrer" className="portfolio-link">General Member (AIUB Computer Club)</a></Link></h2>
-                        <p className="mt-2 leading-7 text-gray-700 dark:text-gray-200">
-                        I contributed to university technology events, seminars, programming activities, and student community work through AIUB Computer Club.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+                <p className="mt-2 leading-7 text-gray-600 dark:text-gray-300">{role.summary}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-6 w-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-6">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+              <Link href="https://nomadiccare.com.au/">
+                <a target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
+                  Nomadiccare
+                </a>
+              </Link>
+            </h2>
+            <span className="text-sm text-gray-500 dark:text-gray-400">2024–Present</span>
+          </div>
+          <h3 className="mt-3 font-semibold text-gray-900 dark:text-white">
+            Senior Software Engineer — Remote, 2024–Present
+          </h3>
+          <p className="mt-2 leading-7 text-gray-600 dark:text-gray-300">
+            Contribute across a connected healthcare suite spanning a React web portal,
+            Swift and Kotlin mobile applications, Firebase/Node.js services, integrations,
+            automated web and mobile tests, and release workflows.
+          </p>
+        </section>
+
+        <section className="mt-6 w-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-6">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+            <h2 className="text-lg font-bold text-gray-900 dark:text-white">Teaching Assistant, AIUB</h2>
+            <span className="text-sm text-gray-500 dark:text-gray-400">2020–2021</span>
+          </div>
+          <p className="mt-2 leading-7 text-gray-600 dark:text-gray-300">
+            Supported Web Technologies and C# courses with demonstrations,
+            documentation, practical exercises, and student guidance.
+          </p>
+        </section>
+      </div>
     </Container>
   );
 }

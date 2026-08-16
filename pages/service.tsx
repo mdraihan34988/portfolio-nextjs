@@ -1,172 +1,61 @@
-import Link from 'next/link';
-import Image from 'next/future/image';
-
 import Container from 'components/Container';
 import PostCard from 'components/PostCard';
+import { FaCheckCircle, FaCloud, FaCode, FaServer } from 'react-icons/fa';
 
-import { FaCheckCircle, FaCloud, FaPaintBrush, FaMobile, FaWordpress, FaCode, FaDesktop, FaServer, FaBrain, FaRobot } from "react-icons/fa";
+const services = [
+  {
+    title: 'Application Architecture & Full-Stack Delivery',
+    text: 'Shape maintainable application boundaries and deliver Laravel/PHP backends with React/TypeScript web experiences and mobile integrations.',
+    icon: <FaCode className="h-9 w-9" />,
+    gradient: 'from-[#D8B4FE] to-[#818CF8]'
+  },
+  {
+    title: 'API, Data & Integration Engineering',
+    text: 'Design REST APIs, relational data models, background workflows, authentication, payments, external integrations, and operational administration tools.',
+    icon: <FaServer className="h-9 w-9" />,
+    gradient: 'from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]'
+  },
+  {
+    title: 'Test Automation & Release Quality',
+    text: 'Improve delivery confidence with PHPUnit, Playwright, mobile and API tests, contract documentation, code review, and focused regression coverage.',
+    icon: <FaCheckCircle className="h-9 w-9" />,
+    gradient: 'from-[#14B8A6] to-[#2563EB]'
+  },
+  {
+    title: 'Cloud Delivery & Reliability',
+    text: 'Support Docker and Kubernetes releases with CI/CD, observability, security checks, backup readiness, performance investigation, and clear runbooks.',
+    icon: <FaCloud className="h-9 w-9" />,
+    gradient: 'from-[#64748B] to-[#0EA5E9]'
+  }
+];
 
 export default function Service() {
   return (
     <Container
-        title="Services – Md. Raihanul Islam | AI-Augmented Development, Testing & DevOps"
-        description="AI-augmented software development, test engineering, DevOps, backend, frontend, mobile, Laravel, React, Kubernetes, Playwright, Maestro, and k6 services by Md. Raihanul Islam."
+      title="Services – Md. Raihanul Islam | Senior Software Engineer"
+      description="Senior software engineering services spanning application architecture, full-stack delivery, APIs and data, test automation, cloud delivery, and production reliability."
     >
-        <div className="flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full pt-4">
-            <div className="section-title flex flex-col justify-center items-start max-w-2xl mx-auto mb-16 w-full">
-                <h3 className="mb-4 font-bold text-xl md:text-3xl tracking-tight text-black dark:text-white">Service</h3>
-                <div className="flex gap-6 flex-col md:flex-row">
-                    <PostCard
-                        title="Back End Development (API)"
-                        slug="project"
-                        gradient="from-[#D8B4FE] to-[#818CF8]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can build Web site application by using <b>nodeJS, asp.net(c#), php</b> for back end (API)." }}></div>}
-                        icon = {<FaCode className="h-9 w-9"/>}
-                    />
-                    <PostCard
-                        title="Front End Development"
-                        slug="project"
-                        gradient="from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can build Web site application by using <b>reactJS, nextJS, php</b> for back end." }}></div>}
-                        icon = {<FaPaintBrush className="h-9 w-9"/>}
-                    />
-                      
-                    {/* <PostCard
-                        title="Past, Present, and Future of React State Management"
-                        slug="react-state-management"
-                        gradient="from-[#FDE68A] via-[#FCA5A5] to-[#FECACA]"
-                        text = "I can build Web application by using NODE js for back end"
-                    /> */}
-                </div>
-                <div className="flex gap-6 flex-col md:flex-row pt-4">
-                     <PostCard
-                        title="Desktop Application Development"
-                        slug="project"
-                        gradient="from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can build Desktop based software by using <b>c#</b> with UI" }}></div>}
-                        icon = {<FaDesktop className="h-9 w-9"/>}
-                    />
-                    <PostCard
-                        title="Website Design"
-                        slug="project"
-                        gradient="from-[#D8B4FE] to-[#818CF8]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can build responsive website UI using <b>html, css, tailwind css, bootstrap</b> with UI" }}></div>}
-                        icon = {<FaMobile className="h-9 w-9"/>}
-                    />
-                    
-                      
-                    {/* <PostCard
-                        title="Past, Present, and Future of React State Management"
-                        slug="react-state-management"
-                        gradient="from-[#FDE68A] via-[#FCA5A5] to-[#FECACA]"
-                        text = "I can build Web application by using NODE js for back end"
-                    /> */}
-                </div>
-                <div className="flex gap-6 flex-col md:flex-row pt-4">
-                <PostCard
-                        title="Headless CMS"
-                        slug="project"
-                        gradient="from-[#D8B4FE] to-[#818CF8]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can build application using Headless CMS <b>Strapi</b> " }}></div>}
-                        icon = {<FaCode className="h-9 w-9"/>}
-                    />
-                    
-                    <PostCard
-                        title="Wordpress Application"
-                        slug="project"
-                        gradient="from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can customize a wordpress theme and also design from scratch" }}></div>}
-                        icon = {<FaWordpress className="h-9 w-9"/>}
-                    />
-                   
-                      
-                    {/* <PostCard
-                        title="Past, Present, and Future of React State Management"
-                        slug="react-state-management"
-                        gradient="from-[#FDE68A] via-[#FCA5A5] to-[#FECACA]"
-                        text = "I can build Web application by using NODE js for back end"
-                    /> */}
-                </div>
-                <div className="flex gap-6 flex-col md:flex-row pt-4">
-                <PostCard
-                        title="Google Cloud Run and Storage"
-                        slug="project"
-                        gradient="from-[#D8B4FE] to-[#818CF8]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can deploy reactjs, nextjs and nodejs application into google cloud run and stored application files into cloud storage" }}></div>}
-                        icon = {<FaCloud className="h-9 w-9"/>}
-                    />
-                    
-                    <PostCard
-                        title="Docker Container"
-                        slug="project"
-                        gradient="from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can dockerize reactjs, nextjs, php and nodejs application and deploy the dockerize container into cloud run." }}></div>}
-                        icon = {<FaServer className="h-9 w-9"/>}
-                    />
-                   
-                      
-                    {/* <PostCard
-                        title="Past, Present, and Future of React State Management"
-                        slug="react-state-management"
-                        gradient="from-[#FDE68A] via-[#FCA5A5] to-[#FECACA]"
-                        text = "I can build Web application by using NODE js for back end"
-                    /> */}
-                </div>
-
-                <div className="flex gap-6 flex-col md:flex-row pt-4">
-                <PostCard
-                        title="Mobile Application"
-                        slug="project"
-                        gradient="from-[#D8B4FE] to-[#818CF8]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can develop mobile application using react native." }}></div>}
-                        icon = {<FaMobile className="h-9 w-9"/>}
-                    />
-
-                    <PostCard
-                        title="MSSQL MYSQL MongoDB"
-                        slug="project"
-                        gradient="from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]"
-                        text = {<div dangerouslySetInnerHTML={{ __html: "I can use mssql, mysql or mongodb for develop any application." }}></div>}
-                        icon = {<FaServer className="h-9 w-9"/>}
-                    />
-                </div>
-
-                <div className="flex gap-6 flex-col md:flex-row pt-4">
-                    <PostCard
-                        title="AI Augmented Software Development"
-                        slug="project"
-                        gradient="from-[#D97757] to-[#F59E0B]"
-                        text={<div dangerouslySetInnerHTML={{ __html: "I use AI-augmented workflows with <b>Claude Code, Codex, Cursor, Goose, Minimax, and OpenCode</b> to accelerate architecture, implementation, refactoring, documentation, and production-grade web/mobile feature delivery." }}></div>}
-                        icon={<FaBrain className="h-9 w-9 text-[#D97757]"/>}
-                    />
-                    <PostCard
-                        title="AI Augmented Test Engineering"
-                        slug="project"
-                        gradient="from-[#14B8A6] to-[#2563EB]"
-                        text={<div dangerouslySetInnerHTML={{ __html: "I design practical automated testing with <b>Playwright</b> for web E2E, <b>Maestro</b> for iOS/Android E2E, <b>k6</b> for authenticated load testing, and <b>PHPUnit / Node tests</b> for backend and mobile workflows." }}></div>}
-                        icon={<FaCheckCircle className="h-9 w-9 text-[#14B8A6]"/>}
-                    />
-                </div>
-
-                <div className="flex gap-6 flex-col md:flex-row pt-4">
-                    <PostCard
-                        title="AI Augmented DevOps"
-                        slug="project"
-                        gradient="from-[#6366F1] to-[#8B5CF6]"
-                        text={<div dangerouslySetInnerHTML={{ __html: "I apply AI tools (<b>Claude, Codex, K8sGPT</b>) alongside <b>Kubernetes, Terraform, FluxCD/GitOps, Cloudflare, Vault, Velero, Prometheus, Grafana, Loki, Trivy, and Kyverno</b> to run cloud-native infrastructure and evidence-based operations." }}></div>}
-                        icon={<FaRobot className="h-9 w-9 text-[#6366F1]"/>}
-                    />
-                    <PostCard
-                        title="Cloud Release & Observability"
-                        slug="project"
-                        gradient="from-[#64748B] to-[#0EA5E9]"
-                        text={<div dangerouslySetInnerHTML={{ __html: "I support CI/CD, Firebase deployments, Dockerized services, Kubernetes releases, monitoring dashboards, backup readiness, security policy checks, and production-safe runbooks for real business platforms." }}></div>}
-                        icon={<FaCloud className="h-9 w-9 text-[#0EA5E9]"/>}
-                    />
-                </div>
-
-            </div>
+      <div className="mx-auto mb-16 flex w-full max-w-2xl flex-col items-start justify-center pt-4">
+        <h1 className="mb-3 text-xl font-bold tracking-tight text-black dark:text-white md:text-3xl">
+          Engineering Services
+        </h1>
+        <p className="mb-6 leading-7 text-gray-600 dark:text-gray-300">
+          End-to-end engineering support focused on product outcomes, maintainability,
+          release confidence, and reliable production operation.
+        </p>
+        <div className="grid w-full gap-5 md:grid-cols-2">
+          {services.map((service) => (
+            <PostCard
+              key={service.title}
+              title={service.title}
+              slug="project"
+              gradient={service.gradient}
+              text={<p>{service.text}</p>}
+              icon={service.icon}
+            />
+          ))}
         </div>
+      </div>
     </Container>
   );
 }

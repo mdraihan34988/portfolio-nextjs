@@ -6,7 +6,8 @@
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
-    "lint": "next lint"
+    "lint": "next lint",
+    "verify:positioning": "node scripts/verify-positioning.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^3.7.0",

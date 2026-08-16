@@ -74,11 +74,11 @@ export default function Container(props) {
   const { children, ...customMeta } = props;
   const router = useRouter();
   const meta = {
-    title: 'Md. Raihanul Islam – AI-Augmented Software Developer, Test Engineer & DevOps',
-    description: `Md. Raihanul Islam is an AI-augmented Software Developer, Test Engineer, and DevOps Engineer specializing in React, Next.js, Node.js, Laravel, Spring Boot, Firebase, Swift, Kotlin, Playwright, Maestro, k6, Kubernetes, Terraform, healthcare platforms, SaaS, eCommerce, CRM, LMS, and scalable full-stack systems.`,
+    title: 'Md. Raihanul Islam – Senior Software Engineer',
+    description: `Portfolio of Md. Raihanul Islam, a Senior Software Engineer with 5+ years of experience delivering production applications with Laravel, PHP, React, TypeScript, APIs, relational databases, automated testing, and cloud infrastructure.`,
     image: 'https://mdraihan.netlify.app/avatar.jpg',
     keywords:
-      'Md Raihanul Islam, Raihanul Islam, AI-Augmented Software Developer, AI-Augmented Test Engineer, AI-Augmented DevOps Engineer, Senior Software Engineer, Senior Software Engineer, Full Stack Developer, React Developer, Next.js Developer, Node.js Developer, Laravel Developer, Spring Boot Developer, JavaScript Developer, TypeScript Developer, Playwright, Maestro, k6, K8sGPT, Kubernetes, Terraform, Healthcare Software Engineer, SaaS Developer, Dhaka Bangladesh Software Engineer',
+      'Md Raihanul Islam, Raihanul Islam, Senior Software Engineer, Full Stack Engineer, Laravel, PHP, React, TypeScript, API Development, MySQL, PHPUnit, Playwright, Docker, Kubernetes, Healthcare Software, SaaS, Dhaka Bangladesh Software Engineer',
     type: 'website',
     ...customMeta
   };
@@ -89,13 +89,7 @@ export default function Container(props) {
     name: 'Md. Raihanul Islam',
     url: 'https://mdraihan.netlify.app',
     image: meta.image,
-    jobTitle: [
-      'Senior Software Engineer',
-      'Senior Software Engineer',
-      'AI-Augmented Software Developer',
-      'AI-Augmented Test Engineer',
-      'AI-Augmented DevOps Engineer'
-    ],
+    jobTitle: 'Senior Software Engineer',
     worksFor: [
       {
         '@type': 'Organization',
@@ -122,14 +116,14 @@ export default function Container(props) {
       'Next.js',
       'Node.js',
       'Laravel',
-      'Spring Boot',
+      'PHP',
+      'TypeScript',
       'MySQL',
       'MSSQL',
       'Firebase',
       'Playwright',
       'Maestro',
       'k6',
-      'K8sGPT',
       'Kubernetes',
       'Terraform',
       'DevOps',

@@ -1,123 +1,122 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Twenty Seconds Resume/CV
-% LaTeX Template
-% Version 1.1 (8/1/17)
-%
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
-%
-% Original author:
-% Carmine Spagnuolo (cspagnuolo@unisa.it) with major modifications by
-% Vel (vel@LaTeXTemplates.com)
-%
-% License:
-% The MIT License (see included LICENSE file)
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt,letterpaper]{article}
 
-%----------------------------------------------------------------------------------------
-%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
-%----------------------------------------------------------------------------------------
+\usepackage[margin=1.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
 
-\documentclass[letterpaper]{twentysecondcv} % a4paper for A4
-\usepackage{etoolbox}
-\usepackage{hyperref}
-\hypersetup{hidelinks}
-\patchcmd{\makeprofile}{(*)[The skill scale is from 0
-  (Fundamental Awareness) to 6 (Expert).]}{}{}{}
+\definecolor{primary}{RGB}{0,79,144}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1pt,topsep=2pt}
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
 
-%----------------------------------------------------------------------------------------
-%	 PERSONAL INFORMATION
-%----------------------------------------------------------------------------------------
-
-\profilepic{ProfileImage.jpg} % Profile picture
-
-\cvname{\huge MD. Raihanul Islam} % Your name
-\cvjobtitle{AI-Augmented\\Software Developer\\Test Engineer\\DevOps Engineer}
-
-\cvdate{27 Jan 1998}
-\cvaddress{Narayanganj, Dhaka, Bangladesh}
-\cvgithub{{\href{https://github.com/mdraihan34988}{mdraihan34988}}}
-\cvnumberphone{+880 1780034452}
-\cvsite{{\href{https://mdraihan.netlify.app/}{mdraihan.netlify.app}}}
-\cvmail{mdraihanulislam716@gmail.com}
-
-%----------------------------------------------------------------------------------------
+\newcommand{\resumeRole}[4]{%
+  \textbf{#1} --- #2 \hfill \textbf{#3}\\
+  \textit{#4}\par
+}
 
 \begin{document}
 
-%----------------------------------------------------------------------------------------
-%	 ABOUT ME
-%----------------------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries Md. Raihanul Islam}\\[2pt]
+  {\large Senior Software Engineer}\\[4pt]
+  Dhaka, Bangladesh \;|\;
+  \href{mailto:mdraihanulislam716@gmail.com}{mdraihanulislam716@gmail.com} \;|\;
+  \href{tel:+8801780034452}{+880 1780034452}\\
+  \href{https://mdraihan.netlify.app/}{Portfolio} \;|\;
+  \href{https://linkedin.com/in/mdraihanulislam}{LinkedIn} \;|\;
+  \href{https://github.com/mdraihan34988}{GitHub}
+\end{center}
 
-\aboutme{\textbf{Software:} Claude Code, Codex, Cursor, Goose, Minimax, and OpenCode for architecture, planning, refactoring, docs, and delivery across React, Next.js, Laravel, Spring Boot, Firebase, Swift, Kotlin, and React Native. \textbf{Testing:} Playwright, Maestro, k6, PHPUnit, Node tests, and Swagger/OpenAPI API verification. \textbf{DevOps:} K8sGPT, Terraform, Kubernetes, FluxCD, Cloudflare, Vault, Velero, Prometheus, Grafana, Loki, Trivy, and Kyverno for migration, observability, security, and operations.}
+\section{Professional Summary}
 
-%----------------------------------------------------------------------------------------
-%	 SKILLS
-%----------------------------------------------------------------------------------------
+Senior Software Engineer with 5+ years of experience delivering production web,
+mobile, API, data, and cloud systems. Strong in Laravel/PHP and React/TypeScript,
+with hands-on ownership of architecture, integrations, relational databases,
+automated testing, code review, release planning, and production reliability.
 
-\skills{{React.js, Next.js, TypeScript /5.5},{Laravel, Node.js, Spring Boot /5},{Playwright, Maestro, k6 /4.5},{Docker, Kubernetes, Terraform /4.5},{MySQL, MSSQL, Firebase /5},{AI: Claude, Codex, K8sGPT /4.5}}
+\section{Core Expertise}
 
-\makeprofile % Print the sidebar
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.8cm}X@{}}
+Engineering & Laravel, PHP, React, TypeScript, Next.js, Node.js, Expo/React Native, REST APIs \\
+Data \& Quality & MySQL, PostgreSQL, MSSQL, Firebase, PHPUnit, Playwright, Maestro, k6, Swagger/OpenAPI \\
+Delivery & Docker, Kubernetes, Terraform, FluxCD/GitOps, GitHub Actions, AWS, observability, security checks \\
+Leadership & Architecture, technical planning, code review, mentoring, release coordination, production support \\
+\end{tabularx}
 
-%----------------------------------------------------------------------------------------
-%	 EXPERIENCE
-%----------------------------------------------------------------------------------------
+\section{Experience}
 
-\section{Work Experience}
+\resumeRole{Senior Software Engineer}{Line Reflection LTD}{June 2024--Present}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Lead architecture and delivery across backend, frontend, mobile, automated
+        testing, cloud infrastructure, and production operations.
+  \item Review code, mentor engineers, coordinate releases, and translate business
+        requirements into maintainable APIs, data models, and implementation plans.
+  \item Led JobReady's AWS EKS to Vultr Kubernetes Engine migration with Terraform
+        and GitOps, producing substantial cloud-cost reduction; built evidence-gated
+        k6 packages for production performance investigation.
+\end{itemize}
 
-\begin{twentyshort}
-	\twentyitemshort{2024--Now}{Senior Software Engineer -- {\href{https://linereflection.com/}{Line Reflection LTD}} \quad \textit{AI-augmented software development, testing, DevOps, solution architecture}}
-	\twentyitemshort{2024--Now}{Senior Software Engineer Remote -- {\href{https://nomadiccare.com.au/}{Nomadiccare}} \quad \textit{React.js, Swift, Kotlin, Firebase, Claude Code, Playwright, Maestro}}
-	\twentyitemshort{2022--2024}{Software Engineer -- {\href{https://linereflection.com/}{Line Reflection LTD}} \quad \textit{Node.js, Laravel, Spring Boot, React.js, Next.js, Docker}}
-	\twentyitemshort{2021--2022}{Associate Software Engineer -- {\href{https://linereflection.com/}{Line Reflection LTD}}}
-	\twentyitemshort{2020--2021}{Teaching Assistant -- {\href{https://www.aiub.edu/}{AIUB}}}
-\end{twentyshort}
+\resumeRole{Software Engineer}{Line Reflection LTD}{June 2022--June 2024}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Delivered Laravel/PHP and React/TypeScript product features, APIs, relational
+        data workflows, integrations, administration tools, and automated tests.
+\end{itemize}
 
-%----------------------------------------------------------------------------------------
-%	 SELECTED PROJECTS
-%----------------------------------------------------------------------------------------
+\resumeRole{Associate Software Engineer}{Line Reflection LTD}{June 2021--June 2022}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Built and maintained production applications and participated in estimation,
+        peer review, defect investigation, testing, and release support.
+\end{itemize}
+
+\resumeRole{Software Engineer Intern}{Line Reflection LTD}{January 2021--May 2021}{Dhaka, Bangladesh}
+\begin{itemize}
+  \item Contributed frontend and backend features within the team's development,
+        review, testing, and deployment practices.
+\end{itemize}
+
+\resumeRole{Senior Software Engineer --- Remote}{Nomadiccare}{2024--Present}{Australia}
+\begin{itemize}
+  \item Contribute across React web, Swift iOS, Kotlin Android, and Firebase/Node.js
+        services, including healthcare workflows, integrations, tests, and releases.
+\end{itemize}
 
 \section{Selected Projects}
 
-\begin{twenty}
-	\twentyitem{2025}{CodersTrust JobReady / JR-Ops}{}{\textbf{AI DevOps + load testing:} AWS EKS to Vultr VKE migration, 93.5\% cost reduction, k6 learner load-test packages, Terraform, FluxCD, Cloudflare, Prometheus/Grafana, K8sGPT. \textbf{Links:} \href{https://www.jobready.global/}{jobready.global}, \href{https://learn.jobready.global/}{learn.jobready.global}}
+\textbf{Field Monitor --- NBR Operator Attendance}\\
+Expo/React Native Android app paired with a Laravel 13/MySQL backend and admin site.
+Delivered GPS attendance, device registration, secure local storage, HMAC signing,
+offline queue/reconnect synchronization, organization scoping, RBAC, reporting,
+Swagger/OpenAPI, PHPUnit, and Node tests.\\
+\textbf{Google Play:} \href{https://play.google.com/store/apps/details?id=com.ferix.operatorattendance}{play.google.com/store/apps/details?id=com.ferix.operatorattendance} \;|\;
+\textbf{Admin Site:} \href{https://fieldmonitor.ferixinfotech.com/}{fieldmonitor.ferixinfotech.com}
 
-	\twentyitem{2024}{Nomadiccare Healthcare SaaS}{}{\textbf{AI software + test automation:} React web portal, Swift iOS, Kotlin Android, Firebase Functions, Stripe, Twilio, HealthEngine, Playwright web E2E, Maestro mobile E2E. \textbf{Link:} \href{https://nomadiccare.com.au/}{nomadiccare.com.au}}
+\vspace{3pt}
+\textbf{epharma --- Pharmacy \& Healthcare Platform}\\
+Laravel/PHP and React commerce workflows covering ordering, customer addresses,
+courier/payment integrations, refunds, account protection, search, exports, and tests.
 
-	\twentyitem{2026}{NBR Operator Attendance}{}{\textbf{Mobile + backend + testing:} Expo / React Native operator app, Laravel 13 backend, MySQL, Swagger APIs, Docker, RBAC admin, offline sync, PHPUnit and Node tests. \textbf{Links:} \href{https://fieldmonitor.ferixinfotech.com/}{Admin}, \href{https://fieldmonitor.ferixinfotech.com/operator}{Operator}}
+\vspace{3pt}
+\textbf{Nomadiccare}\\
+Connected healthcare suite spanning React web, Swift iOS, Kotlin Android, Firebase/
+Node.js services, integrations, browser/mobile automation, and release workflows.
 
-	\twentyitem{2026}{Great American Rickshaw Hunt}{}{\textbf{Bilingual QR PWA:} US Embassy Dhaka treasure hunt with 54 state-themed rickshaws, leaderboard, rewards, admin analytics, RBAC, React 18, TypeScript, Tailwind, PostgreSQL RLS, Playwright. \textbf{Link:} \href{https://freedom250treasurehunt.com/}{freedom250treasurehunt.com}}
+\vspace{3pt}
+\textbf{CodersTrust JobReady / JR-Ops}\\
+Kubernetes migration, Terraform, GitOps, observability, security, backup readiness,
+and validated load-testing work that produced substantial cloud-cost reduction.
 
-	\twentyitem{2023}{epharma Healthcare Commerce}{}{\textbf{Laravel + React commerce:} pharmacy ordering, customer workflows, Pathao courier, UCB/Nagad/Bkash payments, Meilisearch, PDF/export tooling, PHPUnit coverage. \textbf{Link:} \href{https://www.epharma.com.bd/}{epharma.com.bd}}
+\section{Education}
 
-	\twentyitem{2023}{ORSFX / Twtor / FileMyVisa}{}{\textbf{Additional platforms:} ORSFX trading CRM (ASP.NET Core, React, MSSQL), Twtor LMS (Laravel, Next.js, Stripe), FileMyVisa immigration filing (Node.js, Next.js, MSSQL), TrueHealthBooster supplements commerce, Employee Recognition, tender/inventory, school management, and IMS projects.}
-\end{twenty}
-
-%----------------------------------------------------------------------------------------
-%	 TECHNICAL STACK
-%----------------------------------------------------------------------------------------
-
-\section{Technical Stack}
-
-\begin{twentyshort}
-	\twentyitemshort{Core}{JavaScript, TypeScript, PHP, Java, C\#, Swift, Kotlin, React.js, Next.js, Node.js, Laravel, Spring Boot, ASP.NET Core}
-	\twentyitemshort{Testing}{Playwright, Maestro, k6, PHPUnit, Node test runner, Swagger/OpenAPI, Postman, Firebase emulators}
-	\twentyitemshort{DevOps}{Docker, Kubernetes, Vultr VKE, Terraform, FluxCD/GitOps, Cloudflare, Vault / External Secrets, Velero, Prometheus, Grafana, Loki, Trivy, Kyverno}
-\end{twentyshort}
-
-%----------------------------------------------------------------------------------------
-%	 EDUCATION AND AWARDS
-%----------------------------------------------------------------------------------------
-
-\section{Education \& Awards}
-
-\begin{twentyshort}
-	\twentyitemshort{2017--2021}{BSc. Computer Science \& Engineering -- \href{https://www.aiub.edu/}{AIUB}; CGPA: 3.99 / 4.00}
-	\twentyitemshort{2014--2016}{Higher Secondary Certificate -- \href{https://cambrian.edu.bd/metropolitan/}{Metropolitan College}; GPA: 5.00}
-	\twentyitemshort{2021}{Summa Cum Laude; Dean's List Honors; AIUB Academic Scholarship (70\% tuition waiver)}
-\end{twentyshort}
-
-%----------------------------------------------------------------------------------------
+\textbf{BSc in Computer Science \& Engineering}, AIUB \hfill 2017--2021\\
+CGPA: 3.99/4.00; Summa Cum Laude; Dean's List Honors; Academic Scholarship
 
 \end{document}

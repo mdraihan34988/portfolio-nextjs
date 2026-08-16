@@ -14,7 +14,7 @@ export default function PostCard({ title, slug, gradient, text, icon }) {
       <a
         className={cn(
           'transform hover:scale-[1.01] transition-all',
-          'rounded-xl w-full md:w-1/2 bg-gradient-to-r p-1',
+          'w-full rounded-xl bg-gradient-to-r p-1',
           gradient
         )}
       >
