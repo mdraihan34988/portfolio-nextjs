@@ -32,7 +32,7 @@ const services = [
 export default function Service() {
   return (
     <Container
-      title="Services – Md. Raihanul Islam | Senior Software Engineer"
+      title="Services – Md. Raihanul Islam | Lead Software Engineer"
       description="Senior software engineering services spanning application architecture, full-stack delivery, APIs and data, test automation, cloud delivery, and production reliability."
     >
       <div className="mx-auto mb-16 flex w-full max-w-2xl flex-col items-start justify-center pt-4">
@@ -40,8 +40,9 @@ export default function Service() {
           Engineering Services
         </h1>
         <p className="mb-6 leading-7 text-gray-600 dark:text-gray-300">
-          End-to-end engineering support focused on product outcomes, maintainability,
-          release confidence, and reliable production operation.
+          End-to-end engineering support focused on product outcomes,
+          maintainability, release confidence, and reliable production
+          operation.
         </p>
         <div className="grid w-full gap-5 md:grid-cols-2">
           {services.map((service) => (

@@ -63,8 +63,8 @@ export default function Home() {
   return (
     <Suspense fallback={null}>
       <Container
-        title="Md. Raihanul Islam – Senior Software Engineer"
-        description="Senior Software Engineer portfolio featuring Field Monitor, epharma, Nomadiccare, and JobReady work across Laravel, PHP, React, TypeScript, mobile applications, test automation, and production delivery."
+        title="Md. Raihanul Islam – Lead Software Engineer"
+        description="Lead Software Engineer portfolio featuring Field Monitor, epharma, Nomadiccare, and JobReady work across Laravel, PHP, React, TypeScript, mobile applications, test automation, and production delivery."
       >
         <div className="mx-auto flex w-full max-w-2xl flex-col items-start justify-center border-gray-200 pb-16 pt-4 dark:border-gray-700">
           <div className="relative m-4 flex w-full justify-center">
@@ -84,10 +84,11 @@ export default function Home() {
               Md. Raihanul Islam
             </h1>
             <p className="mb-2 text-xl font-semibold text-gray-900 dark:text-white">
-              Senior Software Engineer
+              Lead Software Engineer
             </p>
             <p className="mb-5 text-gray-600 dark:text-gray-300">
-              Building production web, mobile, API, and cloud systems from Dhaka, Bangladesh.
+              Building production web, mobile, API, and cloud systems from
+              Dhaka, Bangladesh.
             </p>
 
             <div className="mb-6 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
@@ -130,12 +131,13 @@ export default function Home() {
             </div>
 
             <p className="mb-5 text-left leading-7 text-gray-600 dark:text-gray-300">
-              I have 5+ years of experience shipping product software across workforce,
-              healthcare, eCommerce, SaaS, and learning platforms. Recent work includes
-              the Field Monitor mobile and admin platform, epharma, Nomadiccare, and
-              CodersTrust JobReady. I use AI-assisted engineering workflows selectively,
-              with human review, automated tests, security checks, and production
-              verification remaining part of every delivery decision.
+              I have 5+ years of experience shipping product software across
+              workforce, healthcare, eCommerce, SaaS, and learning platforms.
+              Recent work includes the Field Monitor mobile and admin platform,
+              epharma, Nomadiccare, and CodersTrust JobReady. I use AI-assisted
+              engineering workflows selectively, with human review, automated
+              tests, security checks, and production verification remaining part
+              of every delivery decision.
             </p>
 
             <div className="flex flex-col justify-center gap-3 sm:flex-row">

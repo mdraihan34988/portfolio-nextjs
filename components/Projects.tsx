@@ -47,7 +47,8 @@ export default function Projects({ project }) {
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              aria-label={`Open ${project.name} image`}
+              disabled={!project.coverURL}
+              aria-label={project.coverURL ? `Open ${project.name} image` : `${project.name} initials`}
               className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-gray-100 bg-gray-50 shadow-sm transition hover:scale-[1.02] hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-800 dark:bg-gray-950"
               onClick={() => project.coverURL && setIsImageOpen(true)}
             >
@@ -66,7 +67,7 @@ export default function Projects({ project }) {
               )}
             </button>
           <div className="min-w-0">
-            <h2 className="text-base font-bold capitalize leading-snug text-neutral-900 dark:text-neutral-100">
+            <h2 className="text-base font-bold break-words leading-snug text-neutral-900 dark:text-neutral-100">
               {project.name}
             </h2>
             <p className="mt-1 text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">
@@ -79,6 +80,7 @@ export default function Projects({ project }) {
           {project.githubURL && (
             <Link href={project.githubURL} passHref>
               <a
+                aria-label={`${project.name} source code on GitHub`}
                 title="Source Code on GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -93,6 +95,7 @@ export default function Projects({ project }) {
           {project.previewURL && (
             <Link href={project.previewURL} passHref>
               <a
+                aria-label={`Visit ${project.name}`}
                 title="Live Preview"
                 target="_blank"
                 rel="noopener noreferrer"
