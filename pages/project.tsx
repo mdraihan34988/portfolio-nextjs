@@ -61,7 +61,7 @@ const selectedProjects = [
     previewURL: 'https://marketplace.techsupporta.com/',
     name: 'Talent Hunt Marketplace',
     description:
-      'Developed searchable talent profiles, responsive filters and ordering, grid/list views, progressive loading, account/profile management and hiring workflows in the Laravel marketplace branch. Implemented named ARIA dialogs, keyboard Escape/Tab behavior, focus restoration and live loading announcements; added JavaScript regression coverage for navigation, mobile dialogs and filters. Worked with scoped source-data projections, privacy controls and administration workflows.',
+      'Developed searchable talent profiles, responsive filters and ordering, grid/list views, progressive loading, account/profile management and hiring workflows. Implemented named ARIA dialogs, keyboard Escape/Tab behavior, focus restoration and live loading announcements; added JavaScript regression coverage for navigation, mobile dialogs and filters. Worked with scoped source-data projections, privacy controls and administration workflows.',
     tools: [
       'Laravel 13',
       'PHP',
